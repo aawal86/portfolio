@@ -221,7 +221,15 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
  .footer-inner{font-size:7pt}
  a{text-decoration:none}
 }
+#installApp{display:none}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <header class="hero">
@@ -229,6 +237,7 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
   <div class="toolbar">
    <button class="toolbtn" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ <span>Dark mode</span></button>
    <button class="toolbtn" type="button" onclick="window.print()">↓ <span>Save as PDF</span></button>
+   <button class="toolbtn" id="installApp" type="button">⬇ <span>Install App</span></button>
   </div>
   <div class="hero-grid">
    <div class="avatar"><span aria-hidden="true">AA</span><img src="https://lh3.googleusercontent.com/d/113uTKvRGwZafVXQmpJnZQmYikAZ1OkQZ" alt="Abdul Awal" onerror="this.remove()"></div>
@@ -383,6 +392,33 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
   meta.setAttribute('content',dark ? '#0a1421' : '#10243a');
  });
 })();
+
+let deferredInstallPrompt=null;
+const installAppButton=document.getElementById('installApp');
+if(installAppButton){
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  installAppButton.style.display='inline-flex';
+ });
+ installAppButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installAppButton.style.display='none';
+ });
+ window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  installAppButton.style.display='none';
+ });
+}
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('PWA service worker registration failed:',error));
+ });
+}
+
 </script>
 </body>
 </html>
