@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Abdul Awal — CCTV Operator, Administrative Support, and Office Operations professional with 14+ years of experience in Dubai corporate, banking, and manufacturing environments.">
-<meta property="og:title" content="Abdul Awal | CCTV Operations & Administrative Support">
-<meta property="og:description" content="CCTV control room operations, administrative support, HR documentation, invoice verification, document control, and Oracle Logistics.">
+<meta name="description" content="Abdul Awal — UAE-based professional with 14+ years of experience across security operations, administration, control room support, and corporate environments.">
+<meta property="og:title" content="Abdul Awal | Professional Portfolio & CV">
+<meta property="og:description" content="Professional experience, transferable skills, training, achievements, and contact information.">
 <meta name="theme-color" content="#10243a">
-<title>Abdul Awal — Security Operations Specialist</title>
+<title>Abdul Awal | Professional Portfolio &amp; CV</title>
 <style>
 :root{
  --bg:#edf2f7;--surface:#fff;--surface-2:#f6f9fc;--ink:#142c46;--body:#35475c;--muted:#6b7b8e;
@@ -222,6 +222,59 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
  a{text-decoration:none}
 }
 #installApp{display:none}
+
+/* Premium portfolio and dedicated A4 CV print layout */
+:root{--accent:#168b98;--accent-bright:#54c5c3;--hero:#10243a;--hero-2:#1a4058;--bg:#f4f5f1;--surface:#fffefa;--surface-2:#f1f5f3;--ink:#172d43;--body:#3c4d5d;--line:#dce5e2;--accent-soft:#e5f2ef}
+.hero{background:linear-gradient(120deg,#10243a 0%,#173c52 64%,#176b70 130%)}
+.card{box-shadow:0 14px 38px rgba(16,36,58,.055)}
+.toolbtn{border-radius:999px;padding:9px 15px}
+.nav a{letter-spacing:.15px}
+@media(min-width:900px){
+ .content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.9fr);gap:18px;align-items:start}
+ .support-grid{grid-template-columns:1fr;gap:18px;margin-top:0}
+ .support-grid #skills{grid-column:auto}
+ #certificates{grid-column:1/-1}
+}
+@media print{
+ @page{size:A4 portrait;margin:11mm 10mm}
+ html,body{background:#fff!important;color:#263849!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero{background:#10243a!important;color:#fff!important;padding:8mm 7mm 7mm!important;border:0!important;border-radius:0 0 8px 8px}
+ .hero-grid{grid-template-columns:23mm minmax(0,1fr) minmax(52mm,.85fr)!important;gap:5mm!important}
+ .avatar{width:21mm!important;height:21mm!important;border:1.2mm solid #54c5c3!important}
+ .eyebrow{color:#8fe0dc!important}
+ h1{color:#fff!important;font-size:25pt!important}
+ .role{color:#e8f1f5!important;font-size:10pt!important}
+ .location{color:#c4d6df!important}
+ .contact{border-color:#ffffff55!important}
+ .contact a{color:#f4f8fa!important;font-size:7.2pt!important}
+ .contact-icon{background:#ffffff20!important;color:#8fe0dc!important}
+ .stats{margin:4mm 0 0!important;box-shadow:none!important;border-radius:6px!important}
+ .stat{padding:3mm!important}
+ .stat-icon{background:#e5f2ef!important;color:#167c82!important}
+ .content{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,.9fr)!important;gap:4mm!important;padding:4mm 0!important;align-items:start!important}
+ .primary-col{display:grid!important;grid-template-columns:1fr!important;gap:4mm!important}
+ .support-grid{display:grid!important;grid-template-columns:1fr!important;gap:4mm!important;margin:0!important}
+ .support-grid #skills{grid-column:auto!important}
+ .card{padding:4mm!important;border:1px solid #dce5e2!important;border-radius:5px!important;box-shadow:none!important;background:#fffefa!important}
+ #summary,#experience,#skills,#education,#personal,#certificates{break-inside:auto!important;page-break-inside:auto!important}
+ .card-head{margin-bottom:2.5mm!important}
+ .card-icon{background:#e5f2ef!important;color:#167c82!important}
+ h2{color:#172d43!important;font-size:8.5pt!important}
+ h3{color:#172d43!important;font-size:9pt!important}
+ .summary{font-size:7.6pt!important;line-height:1.45!important}
+ .role-block{break-inside:avoid!important;page-break-inside:avoid!important}
+ .role-block .bullets{font-size:7pt!important;line-height:1.35!important}
+ .timeline li{break-inside:avoid!important;page-break-inside:avoid!important}
+ .skill-tags li{font-size:6.5pt!important}
+ dl div{font-size:6.8pt!important}
+ .cert-grid{grid-template-columns:1fr!important}
+ .cert-link{padding:2mm!important;font-size:6.8pt!important}
+ #certificates{display:block!important;grid-column:1/-1!important}
+ .footer{background:#fff!important;color:#526271!important;border-top:1px solid #dce5e2!important}
+ .footer strong{color:#172d43!important}
+ a{color:inherit!important}
+}
+
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -236,7 +289,7 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
  <div class="wrap">
   <div class="toolbar">
    <button class="toolbtn" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ <span>Dark mode</span></button>
-   <button class="toolbtn" type="button" onclick="window.print()">↓ <span>Save as PDF</span></button>
+   <button class="toolbtn" type="button" onclick="window.print()" aria-label="Download CV as PDF">↓ <span>Download CV (PDF)</span></button>
    <button class="toolbtn" id="installApp" type="button">⬇ <span>Install App</span></button>
   </div>
   <div class="hero-grid">
@@ -244,7 +297,7 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
    <div>
     <p class="eyebrow">Professional profile</p>
     <h1>Abdul Awal</h1>
-    <p class="role">Security Operations Specialist</p>
+    <p class="role">Operations · Security · Administrative Support</p>
     <p class="location">⌖ &nbsp;Al Quoz, Dubai, UAE</p>
    </div>
    <nav class="contact" aria-label="Contact details">
@@ -273,10 +326,10 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
  <div class="primary-col">
   <section class="card" id="summary">
    <div class="card-head"><span class="card-icon">✦</span><div><h2>Professional Summary</h2><div class="head-rule"></div></div></div>
-   <p class="summary">CCTV Operator, administrative, and operations professional with over 14 years of experience with G4S in Dubai across corporate, banking, manufacturing, and control room environments. Skilled in real-time CCTV surveillance, incident logging, access control verification, HR documentation support, invoice verification, document control, and Oracle Logistics tracking under strict SIRA and SOP standards.</p>
+   <p class="summary">UAE-based operations and security professional with 14+ years of experience supporting corporate, banking, manufacturing, and control room environments. Brings a practical combination of security operations, team coordination, administrative support, documentation, visitor services, invoice verification, and logistics tracking. Experienced in maintaining accurate records, following established procedures, and supporting safe, efficient day-to-day operations.</p>
   </section>
   <section class="card" id="experience">
-   <div class="card-head"><span class="card-icon">▣</span><div><h2>Professional Experience</h2><div class="head-rule"></div></div></div>
+   <div class="card-head"><span class="card-icon">▣</span><div><h2>Work Experience</h2><div class="head-rule"></div></div></div>
    <div class="role-block">
     <div class="job-header"><h3>Security Operations Specialist</h3><span class="date">Dec 2026 – Present</span></div>
     <p class="org">G4S Secure Solution LLC, Dubai (an Allied Universal company)</p>
@@ -307,7 +360,7 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
     <li><span class="date">Sep 2015 – Jul 2017</span><div class="client-item"><img class="brand-logo" src="https://www.google.com/s2/favicons?domain=eand.com&amp;sz=128" alt="Etisalat logo" loading="lazy" onerror="this.style.display='none'"><div class="client-copy"><b>Etisalat</b><small>Security &amp; Asset Protection Specialist, Al Baraha Business Center</small></div></div></li>
     <li><span class="date">Jul 2012 – Aug 2015</span><div class="client-item"><img class="brand-logo" src="https://lh3.googleusercontent.com/d/1otmqyHimfQlnJQjR0661mcKC13PDLVgN" alt="First Gulf Bank logo" loading="lazy" onerror="this.style.display='none'"><div class="client-copy"><b>First Gulf Bank</b><small>Retail Sales Office Security Team Lead</small></div></div></li>
    </ul>
-   <h4 class="subheading">Recognition</h4>
+   <h4 class="subheading">Selected Recognition &amp; Achievements</h4>
    <div class="recognition">
     <p>Certificate of Appreciation from IFFCO, 23 Feb 2025</p>
     <p>Letters of Appreciation from G4S Secure Solution, Dubai Branch, 30 Nov 2021 and 02 Mar 2022</p>
@@ -316,7 +369,7 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
  </div>
  <div class="support-grid" aria-label="Additional profile information">
   <section class="card" id="skills">
-   <div class="card-head"><span class="card-icon">✳</span><div><h2>Skills &amp; Training</h2><div class="head-rule"></div></div></div>
+   <div class="card-head"><span class="card-icon">✳</span><div><h2>Core Skills &amp; Training</h2><div class="head-rule"></div></div></div>
    <h4>Core strengths</h4>
    <ul class="skill-tags">
     <li>CCTV surveillance</li><li>Control room logs</li><li>Access control</li><li>Administrative support</li><li>Document control</li><li>Invoice verification</li><li>Petty cash</li><li>Data entry (Excel)</li><li>HR documentation</li><li>Shift supervision</li><li>SIRA certified</li>
@@ -376,7 +429,7 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
 
 <footer class="footer"><div class="wrap footer-inner">
  <p class="footer-mark">I declare that the information in this CV is true and correct to the best of my knowledge.</p>
- <p><strong>Abdul Awal</strong>Updated November 2026</p>
+ <p><strong>Abdul Awal</strong>Portfolio &amp; CV</p>
 </div></footer>
 <script>
 (() => {
