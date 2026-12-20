@@ -30,7 +30,7 @@ jobs:
             local id="$2"
             local output="assets/documents/$name"
             echo "::group::Downloading $name"
-            if gdown --id "$id" --output "$output" --quiet; then
+            if gdown "https://drive.google.com/uc?id=$id" --output "$output" --quiet; then
               if [ "$(head -c 4 "$output" || true)" = "%PDF" ]; then
                 echo "Downloaded and validated $output"
               else
