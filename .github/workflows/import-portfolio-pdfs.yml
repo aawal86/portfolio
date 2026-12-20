@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - portfolio-documents
-    paths:
-      - .github/workflows/import-portfolio-pdfs.yml
   workflow_dispatch:
 
 permissions:
