@@ -1,0 +1,109 @@
+name: Import portfolio images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout asset branch
+        uses: actions/checkout@v4
+        with:
+          ref: portfolio-logo-assets
+
+      - name: Download and install portfolio images
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/images
+          download_image() {
+            local name="$1"
+            local url="$2"
+            local tmp
+            tmp="$(mktemp)"
+            echo "Downloading $name"
+            if ! curl --fail --location --silent --show-error --retry 2 "$url" -o "$tmp"; then
+              echo "::warning::Could not download $name"
+              rm -f "$tmp"
+              return 0
+            fi
+            local mime
+            mime="$(file --brief --mime-type "$tmp")"
+            local ext=""
+            case "$mime" in
+              image/jpeg) ext="jpg" ;;
+              image/png) ext="png" ;;
+              image/webp) ext="webp" ;;
+              image/gif) ext="gif" ;;
+              image/svg+xml) ext="svg" ;;
+              image/x-icon|image/vnd.microsoft.icon) ext="ico" ;;
+              *) echo "::warning::Skipped $name: response was $mime, not an image"; rm -f "$tmp"; return 0 ;;
+            esac
+            mv "$tmp" "assets/images/${name}.${ext}"
+            echo "Saved assets/images/${name}.${ext}"
+          }
+
+          download_image profile "https://lh3.googleusercontent.com/d/113uTKvRGwZafVXQmpJnZQmYikAZ1OkQZ"
+          download_image g4s "https://www.google.com/s2/favicons?domain=g4s.com&sz=128"
+          download_image iffco "https://www.google.com/s2/favicons?domain=iffco.com&sz=128"
+          download_image fab "https://lh3.googleusercontent.com/d/1DZbjIc1PhkQAsNcGcjp6KbQyyRbjWxLw"
+          download_image etisalat "https://www.google.com/s2/favicons?domain=eand.com&sz=128"
+          download_image fgb "https://lh3.googleusercontent.com/d/1otmqyHimfQlnJQjR0661mcKC13PDLVgN"
+          download_image google-digital-garage "https://lh3.googleusercontent.com/d/1GP_VHkwIBcUmJLcALwMFS3xUnOLTOMzo"
+          download_image bcl "https://lh3.googleusercontent.com/d/18P_5X4jyFlycWimn-WzTvEcWBH5yQYXQ"
+
+      - name: Update portfolio image paths
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+
+          html_path = Path("index.html")
+          html = html_path.read_text(encoding="utf-8")
+
+          def replace_source(html, old, stem):
+              matches = list(Path("assets/images").glob(stem + ".*"))
+              if not matches:
+                  print(f"Not downloaded; leaving original source: {stem}")
+                  return html
+              new = "./" + matches[0].as_posix()
+              return html.replace(old, new)
+
+          replacements = [
+              ('https://lh3.googleusercontent.com/d/113uTKvRGwZafVXQmpJnZQmYikAZ1OkQZ', 'profile'),
+              ('https://www.google.com/s2/favicons?domain=g4s.com&amp;sz=128', 'g4s'),
+              ('https://www.google.com/s2/favicons?domain=iffco.com&amp;sz=128', 'iffco'),
+              ('https://lh3.googleusercontent.com/d/1DZbjIc1PhkQAsNcGcjp6KbQyyRbjWxLw', 'fab'),
+              ('https://www.google.com/s2/favicons?domain=eand.com&amp;sz=128', 'etisalat'),
+              ('https://lh3.googleusercontent.com/d/1otmqyHimfQlnJQjR0661mcKC13PDLVgN', 'fgb'),
+              ('https://lh3.googleusercontent.com/d/1GP_VHkwIBcUmJLcALwMFS3xUnOLTOMzo', 'google-digital-garage'),
+              ('https://lh3.googleusercontent.com/d/18P_5X4jyFlycWimn-WzTvEcWBH5yQYXQ', 'bcl'),
+          ]
+          for old, stem in replacements:
+              html = replace_source(html, old, stem)
+
+          html_path.write_text(html, encoding="utf-8")
+          PY
+
+      - name: Commit downloaded assets and HTML changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(find assets/images -maxdepth 1 -type f ! -name README.md -print -quit)" ]; then
+            echo "::error::No image files were downloaded. Check source links."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Import portfolio images into repository"
+            git push origin HEAD:portfolio-logo-assets
+          fi
