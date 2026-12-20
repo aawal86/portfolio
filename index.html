@@ -1,2 +1,343 @@
 <!DOCTYPE html>
-<!-- Existing portfolio HTML retained; document links now resolve directly from the published GitHub Pages repository. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e7e8e8">
+<meta name="description" content="Professional portfolio of Abdul Awal — Security Operations, CCTV Monitoring, Administration and Team Leadership.">
+<title>Abdul Awal | Professional Portfolio</title>
+<style>
+:root{
+  --navy:#3d4347;--blue:#62696e;--blue2:#62696e;--gold:#777e82;
+  --ink:#30363a;--muted:#697176;--paper:#f0f1f1;--bg:#f0f1f1;
+  --line:#d8dcde;--soft:#e5e7e7;--shadow:0 10px 28px rgba(0,0,0,.055);
+  --header-h:76px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;padding-top:var(--header-h);font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}
+.fixed-header{position:fixed;z-index:1000;inset:0 0 auto;min-height:var(--header-h);padding:9px max(4%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;background:#e7e8e8;color:#30363a;box-shadow:0 4px 20px #10243b2b;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.profile-photo{width:49px;height:49px;object-fit:contain;object-position:center;border-radius:50%;border:2px solid #8cc9c3;background:#fff;flex-shrink:0}
+.identity{display:flex;flex-direction:column;line-height:1.25;gap:2px}
+.identity strong{font-size:15px;letter-spacing:.8px}
+.identity span{font-size:11px;color:#555d62}
+.identity small{font-size:10px;color:#687176}
+.menu-area{position:relative;flex-shrink:0}
+.menu-toggle{display:flex;align-items:center;gap:8px;border:1px solid #c7ccce;border-radius:9px;padding:10px 14px;background:#daddde;color:#30363a;font-size:14px;cursor:pointer}
+.menu-toggle:hover{background:#cfd3d4}
+.dropdown{display:none;position:absolute;right:0;top:calc(100% + 12px);width:270px;max-height:78vh;overflow:auto;padding:9px;background:#f0f1f1;color:#30363a;border:1px solid #e4eaf1;border-radius:13px;box-shadow:0 16px 42px #10243b30}
+.dropdown.open{display:flex;flex-direction:column}
+.dropdown a,.dropdown button{display:block;width:100%;padding:11px 12px;border:0;border-radius:8px;text-align:left;text-decoration:none;background:transparent;color:inherit;font-size:13px;cursor:pointer}
+.dropdown a:hover,.dropdown button:hover{background:#edf3fa;color:#62696e}
+.menu-divider{height:1px;background:#e8edf3;margin:6px 4px}
+.wrap{width:min(1120px,92%);margin:auto}
+.hero{margin:30px auto 22px;padding:30px;border-radius:20px;background:#e7e8e8;color:#30363a;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-110px;top:-170px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:150px 1fr 245px;gap:26px;align-items:center}
+.iffco-logo{display:block;width:176px;height:54px;object-fit:cover;object-position:center;background:transparent;mix-blend-mode:multiply}
+.hero-photo{width:142px;height:142px;border-radius:0;object-fit:contain;object-position:center top;align-self:start;margin-top:10px;border:0;box-shadow:none;background:transparent;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 88% 94% at 50% 48%,#000 82%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 88% 94% at 50% 48%,#000 82%,transparent 100%)}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#5a6267;font-weight:700}
+.hero h1{font-size:clamp(30px,4vw,43px);line-height:1.12;margin:7px 0 8px;letter-spacing:.3px}
+.hero-role{font-size:15px;color:#4d555a;margin:0 0 12px}
+.hero-summary{font-size:13px;color:#535b60;max-width:650px;margin:0}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:8px;border:1px solid #ffffff70;text-decoration:none;color:#fff;font-size:12px;font-weight:700;background:#ffffff12;cursor:pointer}
+.btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.hero-contact{border-left:1px solid #ffffff38;padding-left:22px;display:grid;gap:12px}
+.contact-line{font-size:12px;color:#4d555a;overflow-wrap:anywhere}
+.contact-line b{display:block;font-size:10px;letter-spacing:1px;color:#687176;text-transform:uppercase;margin-bottom:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:0 auto 25px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px 18px;box-shadow:0 5px 18px #1b35510a}
+.stat strong{display:block;font-size:22px;color:var(--navy);line-height:1.25}
+.stat span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:25px 28px;margin:0 auto 18px;box-shadow:0 5px 22px #1b355108}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.section-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--soft);color:#62696e;border-radius:10px;font-size:18px;flex-shrink:0}
+.section h2{margin:0;color:var(--navy);font-size:20px;line-height:1.25}
+.section-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);font-weight:800}
+.section p{margin:0 0 10px;color:#4b5a6d;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:6px 10px;border-radius:20px;background:#e4e6e6;color:#4b5358;font-size:11px;font-weight:700}
+.timeline{position:relative;margin-left:8px;padding-left:24px;border-left:2px solid #d9e4f0}
+.job{position:relative;padding:0 0 22px}
+.job:last-child{padding-bottom:0}
+.job:before{content:"";position:absolute;left:-32px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:3px solid #dce8f5;box-shadow:0 0 0 2px white}
+.job-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.job h3{margin:0;color:#3d454a;font-size:15px}
+.company{font-size:12px;font-weight:700;color:#62696e;margin-top:2px}
+.date{white-space:nowrap;font-size:11px;font-weight:700;color:#6b7b8e;background:#e6e8e8;padding:5px 9px;border-radius:20px}
+.job ul{margin:10px 0 0;padding-left:18px;color:#536276;font-size:12px}
+.job li{margin:4px 0}
+.assignment-grid,.skill-grid,.document-grid,.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:#f0f1f1}
+.mini-card h3{font-size:13px;color:#24466f;margin:0 0 4px}
+.mini-card p{font-size:11px;margin:0;color:var(--muted)}
+.skill-group h3{font-size:12px;color:#24466f;margin:0 0 8px}
+.skill-group{border:1px solid var(--line);border-radius:11px;padding:14px}
+.detail{padding:10px 12px;border-radius:9px;background:#f0f1f1}
+.detail b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#8090a3}
+.detail span{font-size:12px;color:#35465b}
+.doc{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fff}
+.doc:hover{border-color:#9bb7d5;background:#f8fbff}
+.doc-icon{width:35px;height:35px;border-radius:9px;background:#edf3fa;display:grid;place-items:center;color:#62696e;font-size:17px;flex-shrink:0}
+.doc b{display:block;font-size:12px;color:#29496e}
+.doc small{font-size:10px;color:var(--muted)}
+.recognition{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.recognition:last-child{border:0}
+.recognition .medal{font-size:21px}
+.recognition b{font-size:13px;color:#29496e;display:block}
+.recognition span{font-size:11px;color:var(--muted)}
+.contact-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.contact-box{padding:15px;border-radius:11px;background:#f0f1f1;border:1px solid var(--line)}
+.contact-box small{display:block;color:#7a8a9d;font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:1px}
+.contact-box a,.contact-box span{font-size:12px;font-weight:700;color:#2d4f78;text-decoration:none;overflow-wrap:anywhere}
+footer{text-align:center;padding:20px 10px 35px;color:#8090a3;font-size:11px}
+.back-top{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border:0;border-radius:50%;background:var(--navy);color:white;box-shadow:var(--shadow);cursor:pointer;font-size:18px}
+body.dark{--ink:#e8eaeb;--muted:#aeb4b7;--paper:#252a2d;--bg:#1d2225;--line:#3b4246;--soft:#30373b;--shadow:0 12px 30px #0005}
+body.dark .hero{background:#252a2d;color:#e8eaeb}
+body.dark .hero .eyebrow,body.dark .hero-role,body.dark .hero-summary,body.dark .hero-contact .contact-line{color:#c5cbce}
+body.dark .hero-contact{border-color:#ffffff30}
+body.dark .section p,body.dark .job ul{color:#b7c4d2}
+body.dark .stat strong,body.dark .section h2,body.dark .job h3,body.dark .mini-card h3,body.dark .skill-group h3,body.dark .detail span,body.dark .doc b,body.dark .recognition b{color:#d9e8f7}
+body.dark .mini-card,body.dark .doc,body.dark .detail,body.dark .contact-box,body.dark .skill-group{background:#292f33;border-color:var(--line)}
+body.dark .chip{background:#353d41;color:#d5d9db}
+body.dark .date{background:#353d41;color:#d5d9db}
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:112px 1fr}.hero-photo{width:108px;height:108px}.hero-contact{grid-column:1/-1;border-left:0;border-top:1px solid #ffffff38;padding:14px 0 0;grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ :root{--header-h:68px}.fixed-header{padding:7px 12px}.profile-photo{width:43px;height:43px}
+ .identity strong{font-size:13px}.identity span{font-size:10px}.identity small{font-size:9px}
+ .menu-toggle{padding:10px 12px}.menu-toggle .menu-label{display:none}
+ .dropdown{width:min(270px,calc(100vw - 24px))}
+ .wrap{width:94%}.hero{padding:20px 17px;margin-top:18px;border-radius:15px}
+ .hero-grid{grid-template-columns:78px 1fr;gap:13px}.hero-photo{width:76px;height:76px;border-radius:0;border:0;box-shadow:none}
+ .hero h1{font-size:25px}.hero-role{font-size:12px}.hero-summary{font-size:11px}
+ .hero-contact{grid-template-columns:1fr 1fr;gap:9px}.contact-line{font-size:10px}
+ .stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.stat span{font-size:9px}
+ .section{padding:18px 15px;border-radius:13px}.section h2{font-size:17px}
+ .assignment-grid,.skill-grid,.document-grid,.detail-grid{grid-template-columns:1fr}
+ .job-top{display:block}.date{display:inline-block;margin-top:7px}
+ .contact-panel{grid-template-columns:1fr}
+}
+
+@media print{
+ @page{size:A4;margin:8mm 9mm}
+ html{scroll-padding-top:0}
+ body{padding:0!important;background:#f0f1f1!important;color:#30363a!important;font-size:8pt;line-height:1.28}
+ .fixed-header,.hero-actions,.back-top,.menu-area{display:none!important}
+ .wrap{width:100%;max-width:none}
+ .hero{margin:0 0 5px;padding:8px 10px;background:#e7e8e8!important;color:#30363a!important;border:1px solid #d2d6d8;box-shadow:none;break-inside:avoid}
+ .hero:after{display:none}
+ .hero-grid{grid-template-columns:62px 1fr 135px;gap:8px}
+ .hero-photo{width:58px;height:58px;border:0;box-shadow:none;background:transparent}
+ .hero h1{font-size:16pt;margin:1px 0 2px;color:#30363a!important}
+ .eyebrow{font-size:6pt;color:#555d62!important}
+ .hero-role{font-size:7pt;margin:0 0 2px;color:#4d555a!important}
+ .hero-summary{font-size:6.4pt;line-height:1.2;color:#535b60!important}
+ .hero-contact{border-left:1px solid #c7ccce;padding-left:7px;gap:3px}
+ .contact-line,.contact-line b{font-size:6pt;color:#4d555a!important}
+ .stats{grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 5px}
+ .stat{padding:4px 6px;background:#f0f1f1!important;border:1px solid #d8dcde;box-shadow:none}
+ .stat strong{font-size:9pt;color:#3d4347!important}.stat span{font-size:5.6pt;color:#62696e!important}
+ .section{padding:6px 8px;margin:0 0 5px;background:#f0f1f1!important;border:1px solid #d8dcde;box-shadow:none;break-inside:auto}
+ .section-head{gap:5px;margin-bottom:4px}
+ .section-icon{width:19px;height:19px;font-size:10px;background:#e5e7e7!important}
+ .section h2{font-size:9.5pt;color:#3d4347!important}.section-kicker{font-size:5.3pt}
+ .section p{font-size:6.4pt;line-height:1.2;margin:0 0 3px;color:#4d555a!important}
+ .timeline{padding-left:11px;margin-left:4px}.job{padding-bottom:5px;break-inside:avoid}
+ .job:before{left:-16px;width:6px;height:6px}
+ .job h3{font-size:7.3pt;color:#3d4347!important}.company,.date{font-size:5.8pt}
+ .date{padding:1px 4px;background:#e6e8e8!important}
+ .job ul{font-size:6pt;line-height:1.18;margin:2px 0 0;padding-left:12px;color:#4d555a!important}.job li{margin:1px 0}
+ .assignment-grid,.skill-grid,.document-grid,.detail-grid{gap:4px}
+ .mini-card,.skill-group{padding:4px 6px;background:#f0f1f1!important;border:1px solid #d8dcde;break-inside:avoid}
+ .mini-card h3,.skill-group h3{font-size:6.7pt;color:#3d4347!important;margin-bottom:1px}
+ .mini-card p{font-size:5.8pt;line-height:1.18;color:#535b60!important}
+ .employer-card{padding:4px 6px;margin-bottom:4px;gap:6px;break-inside:avoid}
+ .employer-card h3{font-size:7pt}.employer-card p,.role-label{font-size:5.8pt}
+ .client-card{min-height:0;gap:5px}.client-logo{width:23px;height:23px;flex-basis:23px;padding:1px}
+ .chips{gap:2px;margin-top:3px}.chip{font-size:5.4pt;padding:1px 4px;background:#e4e6e6!important;color:#4b5358!important}
+ .detail{padding:3px 5px;background:#f0f1f1!important}.detail b{font-size:5.2pt}.detail span{font-size:6pt;color:#4d555a!important}
+ .recognition{padding:3px 0;break-inside:avoid}.recognition .medal{font-size:10px}.recognition b{font-size:6.5pt;color:#3d4347!important}.recognition span{font-size:5.6pt}
+ .doc{padding:4px 5px;background:#f0f1f1!important;gap:4px;break-inside:avoid}.doc-icon{width:16px;height:16px;font-size:8px;background:#e5e7e7!important}
+ .doc b{font-size:6pt;color:#3d4347!important}.doc small{font-size:5.2pt}
+ .contact-panel{gap:4px}.contact-box{padding:4px;background:#f0f1f1!important}.contact-box small{font-size:5.2pt}.contact-box a,.contact-box span{font-size:6pt;color:#3d4347!important}
+ footer{padding:3px;font-size:5.5pt}a{text-decoration:none}
+}
+
+.employer-card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:11px;background:#e8e9e9}
+.employer-card h3{margin:1px 0 2px;font-size:14px;color:#3d4347}.employer-card p{margin:0;font-size:11px;color:var(--muted)}
+.role-label{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#687176}
+.client-card{display:flex;align-items:center;gap:12px;min-height:86px}
+.client-logo{width:48px;height:48px;object-fit:contain;flex:0 0 48px;border-radius:8px;background:#fff;padding:4px;border:1px solid #d8dcde}
+.employer-logo{width:52px;height:52px;flex-basis:52px}
+body.dark .employer-card{background:#292f33;border-color:var(--line)}body.dark .employer-card h3{color:#e3e6e7}body.dark .role-label{color:#aeb4b7}
+@media(max-width:600px){.client-card{align-items:flex-start}.client-logo{width:42px;height:42px;flex-basis:42px}}
+
+</style>
+</head>
+<body>
+<header class="fixed-header">
+  <div class="brand">
+    <img class="profile-photo" src="./assets/images/profile.jpg" alt="Abdul Awal" onerror="this.style.display='none'">
+    <div class="identity"><strong>ABDUL AWAL</strong><small>📍 Dubai, United Arab Emirates</small></div>
+  </div>
+  <div class="menu-area">
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDropdown">☰ <span class="menu-label">Menu</span></button>
+    <nav class="dropdown" id="navDropdown" aria-label="Portfolio navigation">
+      <a href="#overview">🏠 Overview</a><a href="#about">👤 About Me</a><a href="#experience">💼 Professional Experience</a>
+      <a href="#assignments">🏢 Major Client Assignments</a><a href="#skills">⭐ Skills & Expertise</a><a href="#education">🎓 Education & Training</a>
+      <a href="#achievements">🏆 Achievements</a><a href="#certificates">📜 Certificates & Documents</a><a href="#personal">ℹ️ Personal Details</a><a href="#contact">✉️ Contact</a>
+      <div class="menu-divider"></div><button id="printBtn">🖨️ Print / Save PDF</button><button id="themeToggle">🌙 Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="hero" id="overview">
+ <div class="hero-grid">
+  <img class="hero-photo" src="./assets/images/profile.jpg" alt="Abdul Awal professional profile photo" onerror="this.style.visibility='hidden'">
+  <div>
+   <div class="eyebrow">Professional Profile</div>
+   <h1>Abdul Awal</h1>
+   <p class="hero-role">Security Operations · CCTV Monitoring · Administration · Team Leadership</p>
+   <p class="hero-summary">UAE-based security and operations professional with 14+ years of experience across corporate, banking and manufacturing environments. Experienced in control room monitoring, incident reporting, team coordination, administration and operational support.</p>
+  </div>
+  <div class="hero-contact">
+   <div class="contact-line"><b>Location</b>Al Quoz, Dubai, UAE</div>
+   <div class="contact-line"><b>Phone</b>+971 52 818 2654</div>
+   <div class="contact-line"><b>Email</b>aawal86@gmail.com</div>
+   <div class="contact-line"><b>LinkedIn</b>linkedin.com/in/aawal86</div>
+  </div>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong>14+ Years</strong><span>Professional Experience</span></div>
+ <div class="stat"><strong>4</strong><span>Major Client Assignments</span></div>
+ <div class="stat"><strong>Dubai, UAE</strong><span>Current Work Location</span></div>
+ <div class="stat"><strong>SIRA Certified</strong><span>• Security System Operator<br>• Security Personal</span></div>
+</div>
+
+<section class="section" id="about">
+ <div class="section-head"><div class="section-icon">👤</div><div><div class="section-kicker">Profile</div><h2>About Me</h2></div></div>
+ <p>UAE-based operations and security professional with more than 14 years of experience supporting corporate, banking and manufacturing environments. My background combines security operations, CCTV surveillance, control room activities, access control, team supervision and administrative coordination.</p>
+ <p>Skilled in monitoring multi-zone camera systems, identifying and escalating incidents, maintaining accurate control room records, coordinating shift handovers, retrieving and archiving footage, and supporting HR documentation, invoice verification, logistics tracking and visitor services. Committed to professional conduct, confidentiality, safety and reliable operational support.</p>
+ <div class="chips"><span class="chip">Security Operations</span><span class="chip">CCTV & Control Room</span><span class="chip">SIRA Procedures</span><span class="chip">Administration</span><span class="chip">Team Coordination</span><span class="chip">Incident Reporting</span></div>
+</section>
+
+<section class="section" id="experience">
+ <div class="section-head"><div class="section-icon">💼</div><div><div class="section-kicker">Career History</div><h2>Professional Experience</h2></div></div>
+ <div class="timeline">
+  <article class="job">
+   <div class="job-top"><div><h3>Security Operations Specialist</h3><div class="company">G4S Secure Solution LLC · Dubai, UAE</div></div><span class="date">Dec 2026 – Present</span></div>
+   <ul><li>Monitor live multi-zone CCTV cameras and security systems, identifying unusual activity and potential security concerns.</li><li>Detect, assess and escalate alerts in accordance with site procedures and operational requirements.</li><li>Maintain control room logs, shift handover records and incident reports in line with SIRA procedures.</li><li>Support video archiving, footage retrieval and secure evidence handling with attention to chain-of-custody requirements.</li><li>Carry out routine camera, VMS and monitoring-station checks and report faults for follow-up.</li></ul>
+  </article>
+  <article class="job">
+   <div class="job-top"><div><h3>Physical Security Specialist & Administrative Team Leader</h3><div class="company">G4S Secure Solution LLC · UAE</div></div><span class="date">May 2012 – Nov 2026</span></div>
+   <ul><li>Supported HR administration, including NOC documentation and Emirates ID / visa renewal tracking.</li><li>Handled petty cash records, invoice verification and routine administrative documentation.</li><li>Used Oracle Logistics processes to track materials, coordinate logistics records and prepare gate passes.</li><li>Maintained shift registers, Excel ledgers, files and operational records with accuracy.</li><li>Supported front-desk and visitor services, handling more than 100 visitors per day in a busy environment.</li><li>Coordinated multi-site security teams, shift rosters, access control, CCTV monitoring and incident reporting under SIRA and HSE requirements.</li></ul>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="assignments">
+ <div class="section-head"><div class="section-icon">🏢</div><div><div class="section-kicker">Client Experience</div><h2>Major Client Assignments</h2></div></div>
+ <div class="employer-card">
+  <img class="client-logo employer-logo" src="./assets/images/g4s.jpg" alt="G4S logo" loading="lazy" onerror="this.style.display='none'">
+  <div><span class="role-label">Employer / Sponsor Company</span><h3>G4S Secure Solution LLC</h3><p>Employment and security services provider. Client assignments listed below are separate from the employer.</p></div>
+ </div>
+ <div class="assignment-grid">
+  <div class="mini-card client-card"><img class="client-logo iffco-logo" src="./assets/images/iffco.png" alt="IFFCO Group official bilingual corporate logo" loading="lazy"><div><h3>Seville Products LLC (IFFCO Group)</h3><p>Jun 2019 – Nov 2026 · Security Team Leader</p></div></div>
+  <div class="mini-card client-card"><img class="client-logo" src="./assets/images/fab.jpg" alt="First Abu Dhabi Bank logo" loading="lazy" onerror="this.style.display='none'"><div><h3>First Abu Dhabi Bank (FAB)</h3><p>Jul 2017 – May 2019 · Corporate Security Specialist, Deira Branch</p></div></div>
+  <div class="mini-card client-card"><img class="client-logo" src="./assets/images/etisalat.svg" alt="e& (Etisalat) current corporate logo" loading="lazy" onerror="this.style.display='none'"><div><h3>Etisalat</h3><p>Sep 2015 – Jul 2017 · Security &amp; Asset Protection Specialist, Al Baraha Business Center</p></div></div>
+  <div class="mini-card client-card"><img class="client-logo" src="./assets/images/fgb.jpg" alt="First Gulf Bank logo" loading="lazy" onerror="this.style.display='none'"><div><h3>First Gulf Bank (FGB)</h3><p>Jul 2012 – Aug 2015 · Retail Sales Office Security Team Lead · Historical client brand</p></div></div>
+ </div>
+</section>
+
+<section class="section" id="skills">
+ <div class="section-head"><div class="section-icon">⭐</div><div><div class="section-kicker">Capabilities</div><h2>Skills & Expertise</h2></div></div>
+ <div class="skill-grid">
+  <div class="skill-group"><h3>Security & Surveillance</h3><div class="chips"><span class="chip">CCTV Monitoring</span><span class="chip">Control Room Operations</span><span class="chip">Access Control</span><span class="chip">Incident Detection</span><span class="chip">Footage Retrieval</span><span class="chip">Video Archiving</span><span class="chip">Shift Handover</span></div></div>
+  <div class="skill-group"><h3>Administration & Operations</h3><div class="chips"><span class="chip">Team Supervision</span><span class="chip">Shift Rostering</span><span class="chip">HR Documentation</span><span class="chip">Visitor Management</span><span class="chip">Invoice Verification</span><span class="chip">Petty Cash Records</span><span class="chip">Logistics Tracking</span></div></div>
+  <div class="skill-group"><h3>Software & Office Tools</h3><div class="chips"><span class="chip">MS Excel</span><span class="chip">MS Word</span><span class="chip">MS Outlook</span><span class="chip">Oracle Logistics</span><span class="chip">MS Teams</span><span class="chip">Zoom</span><span class="chip">Gmail</span></div></div>
+  <div class="skill-group"><h3>Technical Knowledge</h3><div class="chips"><span class="chip">CCTV / VMS</span><span class="chip">DVR / NVR</span><span class="chip">Access Control Systems</span><span class="chip">Windows 10 / 11</span><span class="chip">Basic PC Hardware</span><span class="chip">Security Reporting</span></div></div>
+ </div>
+</section>
+
+<section class="section" id="education">
+ <div class="section-head"><div class="section-icon">🎓</div><div><div class="section-kicker">Academic & Professional Development</div><h2>Education & Training</h2></div></div>
+ <div class="assignment-grid">
+  <div class="mini-card"><h3>Higher Secondary Certificate (HSC)</h3><p>2004 · Comilla Education Board, Bangladesh</p></div>
+  <div class="mini-card"><h3>Secondary School Certificate (SSC)</h3><p>2001 · Comilla Education Board, Bangladesh</p></div>
+  <div class="mini-card"><h3>Security System Operator Course</h3><p>SIRA · 2026</p></div>
+  <div class="mini-card"><h3>Security Basic Training</h3><p>G4S and SIRA</p></div>
+  <div class="mini-card"><h3>Basic Life Support (BLS)</h3><p>Training</p></div>
+  <div class="mini-card"><h3>Basic Fire Fighting & POD Training</h3><p>SIRA</p></div>
+  <div class="mini-card"><h3>Fundamental Digital Marketing</h3><p>Google</p></div>
+  <div class="mini-card"><h3>Basic Computer & Hardware Course</h3><p>BCL, Dhaka, Bangladesh</p></div>
+ </div>
+</section>
+
+<section class="section" id="achievements">
+ <div class="section-head"><div class="section-icon">🏆</div><div><div class="section-kicker">Recognition</div><h2>Achievements & Recognition</h2></div></div>
+ <div class="recognition"><div class="medal">🏅</div><div><a href="https://aawal86.github.io/portfolio/assets/documents/iffco-appreciation.pdf" target="_blank" rel="noopener"><b>Certificate of Appreciation — IFFCO Group</b></a><span>23 February 2025 · Recognition for professional contribution.</span></div></div>
+ <div class="recognition"><div class="medal">🌟</div><div><a href="https://aawal86.github.io/portfolio/assets/documents/g4s-appreciation.pdf" target="_blank" rel="noopener"><b>G4S Appreciation Letter</b></a><span>30 November 2021 · Professional recognition.</span></div></div>
+ <div class="recognition"><div class="medal">🌟</div><div><a href="https://aawal86.github.io/portfolio/assets/documents/g4s-appreciation.pdf" target="_blank" rel="noopener"><b>G4S Appreciation Letter</b></a><span>02 March 2022 · Professional recognition.</span></div></div>
+</section>
+
+<section class="section" id="certificates">
+ <div class="section-head"><div class="section-icon">📜</div><div><div class="section-kicker">Supporting Documents</div><h2>Certificates & Documents</h2></div></div>
+ <p>Open the available supporting documents using the links below.</p>
+ <div class="document-grid">
+  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/google-digital-marketing.pdf" target="_blank" rel="noopener"><span class="doc-icon">📄</span><span><b>Fundamental Digital Marketing</b><small>Google certificate / document</small></span></a>
+  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/iffco-appreciation.pdf" target="_blank" rel="noopener"><span class="doc-icon">🏅</span><span><b>IFFCO Certificate of Appreciation</b><small>Recognition document</small></span></a>
+  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/g4s-appreciation.pdf" target="_blank" rel="noopener"><span class="doc-icon">📄</span><span><b>G4S Appreciation</b><small>Appreciation letter</small></span></a>
+  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/basic-computer-course.pdf" target="_blank" rel="noopener"><span class="doc-icon">💻</span><span><b>Basic Computer Course</b><small>Course document</small></span></a>
+  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/basic-hardware-course.pdf" target="_blank" rel="noopener"><span class="doc-icon">🖥️</span><span><b>Basic Hardware Course</b><small>Course document</small></span></a>
+  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/basic-network-course.pdf" target="_blank" rel="noopener"><span class="doc-icon">🌐</span><span><b>Basic Network Course</b><small>Course document</small></span></a>
+ </div>
+</section>
+
+<section class="section" id="personal">
+ <div class="section-head"><div class="section-icon">ℹ️</div><div><div class="section-kicker">Additional Information</div><h2>Personal Details & Languages</h2></div></div>
+ <div class="detail-grid">
+  <div class="detail"><b>Nationality</b><span>Bangladeshi</span></div><div class="detail"><b>Marital Status</b><span>Married</span></div>
+  <div class="detail"><b>Current Location</b><span>Dubai, United Arab Emirates</span></div><div class="detail"><b>Visa Status</b><span>Valid UAE Employment Visa</span></div>
+  <div class="detail"><b>Notice Period</b><span>As per contract</span></div><div class="detail"><b>Languages</b><span>Bengali (Native), English (Professional), Arabic (Basic), Hindi & Urdu (Fluent spoken)</span></div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-head"><div class="section-icon">✉️</div><div><div class="section-kicker">Get in Touch</div><h2>Contact</h2></div></div>
+ <div class="contact-panel">
+  <div class="contact-box"><small>Phone / WhatsApp</small><a href="https://wa.me/971528182654" target="_blank" rel="noopener">+971 52 818 2654</a></div>
+  <div class="contact-box"><small>Email</small><a href="mailto:aawal86@gmail.com">aawal86@gmail.com</a></div>
+  <div class="contact-box"><small>LinkedIn</small><a href="https://www.linkedin.com/in/aawal86" target="_blank" rel="noopener">View LinkedIn Profile</a></div>
+ </div>
+</section>
+</main>
+<footer>© <span id="year"></span> Abdul Awal · Professional Portfolio · Dubai, UAE</footer>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+const menuToggle=document.getElementById('menuToggle');
+const navDropdown=document.getElementById('navDropdown');
+function closeMenu(){navDropdown.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}
+menuToggle.addEventListener('click',e=>{e.stopPropagation();const open=navDropdown.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-area'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();menuToggle.focus()}});
+navDropdown.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.getElementById('printBtn').addEventListener('click',()=>{closeMenu();window.print()});
+const themeToggle=document.getElementById('themeToggle');
+function setTheme(dark){document.body.classList.toggle('dark',dark);themeToggle.textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';try{localStorage.setItem('awal-portfolio-theme',dark?'dark':'light')}catch(e){}}
+try{setTheme(localStorage.getItem('awal-portfolio-theme')==='dark')}catch(e){setTheme(false)}
+themeToggle.addEventListener('click',()=>{setTheme(!document.body.classList.contains('dark'));closeMenu()});
+document.getElementById('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
