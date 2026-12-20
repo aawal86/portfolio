@@ -1,0 +1,123 @@
+name: Import portfolio certificate PDFs
+
+on:
+  push:
+    branches:
+      - portfolio-documents
+    paths:
+      - .github/workflows/import-portfolio-pdfs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout documents branch
+        uses: actions/checkout@v4
+        with:
+          ref: portfolio-documents
+          fetch-depth: 0
+
+      - name: Download and validate Google Drive PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check gdown
+          mkdir -p assets/documents
+          download_pdf() {
+            local name="$1"
+            local id="$2"
+            local output="assets/documents/$name"
+            echo "::group::Downloading $name"
+            if gdown --id "$id" --output "$output" --quiet; then
+              if [ "$(head -c 4 "$output" || true)" = "%PDF" ]; then
+                echo "Downloaded and validated $output"
+              else
+                echo "::warning::Google Drive response for $name was not a valid PDF"
+                rm -f "$output"
+              fi
+            else
+              echo "::warning::Could not download $name. Check that the Google Drive file is shared as 'Anyone with the link – Viewer'."
+              rm -f "$output"
+            fi
+            echo "::endgroup::"
+          }
+
+          download_pdf "google-digital-marketing.pdf" "1xa6td4ZWxVLPyOuqw9dqsgKcJFWBVew2"
+          download_pdf "iffco-appreciation.pdf" "1vXty1_JjQ8XUb9232TGftuj6DZzexIgi"
+          download_pdf "g4s-appreciation.pdf" "1EdNzc7cWxaY9SOo-oO2NtNpTvPixYJwf"
+          download_pdf "basic-computer-course.pdf" "1m9RnAK_5XhrX5EJKKSsRDQakHZx0ZJjv"
+          download_pdf "basic-hardware-course.pdf" "1F0U6cYYoctfsznQGTgUmhqfhwfkINiPa"
+          download_pdf "basic-network-course.pdf" "1bZv-nlBt_vORGh9BJ2_xO12-yhktWVMV"
+
+          count="$(find assets/documents -maxdepth 1 -type f -name '*.pdf' | wc -l)"
+          echo "Validated PDF files: $count"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::No PDFs could be downloaded. No document links will be changed."
+            exit 1
+          fi
+
+      - name: Point available certificate links to local PDFs
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("index.html")
+          html = path.read_text(encoding="utf-8")
+          mapping = {
+              "1xa6td4ZWxVLPyOuqw9dqsgKcJFWBVew2": "google-digital-marketing.pdf",
+              "1vXty1_JjQ8XUb9232TGftuj6DZzexIgi": "iffco-appreciation.pdf",
+              "1EdNzc7cWxaY9SOo-oO2NtNpTvPixYJwf": "g4s-appreciation.pdf",
+              "1m9RnAK_5XhrX5EJKKSsRDQakHZx0ZJjv": "basic-computer-course.pdf",
+              "1F0U6cYYoctfsznQGTgUmhqfhwfkINiPa": "basic-hardware-course.pdf",
+              "1bZv-nlBt_vORGh9BJ2_xO12-yhktWVMV": "basic-network-course.pdf",
+          }
+          for file_id, filename in mapping.items():
+              local = Path("assets/documents") / filename
+              if local.exists():
+                  html = re.sub(
+                      r'https://drive\.google\.com/file/d/' + re.escape(file_id) + r'/view\?usp=drivesdk',
+                      './' + local.as_posix(),
+                      html
+                  )
+          path.write_text(html, encoding="utf-8")
+          PY
+
+      - name: Create document inventory
+        shell: bash
+        run: |
+          {
+            echo "# Portfolio certificates and documents"
+            echo
+            echo "PDFs are stored in this folder and linked from the Portfolio page when successfully downloaded."
+            echo
+            for f in assets/documents/*.pdf; do
+              [ -f "$f" ] || continue
+              echo "- [$(basename "$f")]($(basename "$f"))"
+            done
+          } > assets/documents/README.md
+
+      - name: Commit PDFs and local links
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/documents index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Import portfolio certificates and supporting PDFs"
+            git push origin HEAD:portfolio-documents
+          fi
+
+      - name: Report import summary
+        if: always()
+        shell: bash
+        run: |
+          echo "See the job log above for each PDF download and validation result." >> "$GITHUB_STEP_SUMMARY"
