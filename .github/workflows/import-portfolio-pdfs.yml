@@ -46,7 +46,7 @@ jobs:
 
           download_pdf "google-digital-marketing.pdf" "1xa6td4ZWxVLPyOuqw9dqsgKcJFWBVew2"
           download_pdf "iffco-appreciation.pdf" "1vXty1_JjQ8XUb9232TGftuj6DZzexIgi"
-          download_pdf "g4s-appreciation.pdf" "1EdNzc7cWxaY9SOo-oO2NtNpTvPixYJwf"
+          download_pdf "g4s-appreciation.pdf" "1qyBb5WOmJUW_r8jkXE-03ttRkuh8zSxu"
           download_pdf "basic-computer-course.pdf" "1m9RnAK_5XhrX5EJKKSsRDQakHZx0ZJjv"
           download_pdf "basic-hardware-course.pdf" "1F0U6cYYoctfsznQGTgUmhqfhwfkINiPa"
           download_pdf "basic-network-course.pdf" "1bZv-nlBt_vORGh9BJ2_xO12-yhktWVMV"
@@ -70,7 +70,7 @@ jobs:
           mapping = {
               "1xa6td4ZWxVLPyOuqw9dqsgKcJFWBVew2": "google-digital-marketing.pdf",
               "1vXty1_JjQ8XUb9232TGftuj6DZzexIgi": "iffco-appreciation.pdf",
-              "1EdNzc7cWxaY9SOo-oO2NtNpTvPixYJwf": "g4s-appreciation.pdf",
+              "1qyBb5WOmJUW_r8jkXE-03ttRkuh8zSxu": "g4s-appreciation.pdf",
               "1m9RnAK_5XhrX5EJKKSsRDQakHZx0ZJjv": "basic-computer-course.pdf",
               "1F0U6cYYoctfsznQGTgUmhqfhwfkINiPa": "basic-hardware-course.pdf",
               "1bZv-nlBt_vORGh9BJ2_xO12-yhktWVMV": "basic-network-course.pdf",
@@ -79,7 +79,7 @@ jobs:
               local = Path("assets/documents") / filename
               if local.exists():
                   html = re.sub(
-                      r'https://drive\.google\.com/file/d/' + re.escape(file_id) + r'/view\?usp=drivesdk',
+                      r'https://drive\\.google\\.com/file/d/' + re.escape(file_id) + r'/view\\?usp=drivesdk',
                       './' + local.as_posix(),
                       html
                   )
@@ -110,7 +110,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Import portfolio certificates and supporting PDFs"
+            git commit -m "Replace G4S Appreciation PDF"
             git push origin HEAD:portfolio-documents
           fi
 
