@@ -61,7 +61,6 @@ jobs:
         run: |
           python3 <<'PY'
           from pathlib import Path
-          import re
 
           html_path = Path("index.html")
           html = html_path.read_text(encoding="utf-8")
