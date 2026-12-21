@@ -180,6 +180,10 @@ body.dark .date{background:#353d41;color:#d5d9db}
 body.dark .employer-card{background:#292f33;border-color:var(--line)}body.dark .employer-card h3{color:#e3e6e7}body.dark .role-label{color:#aeb4b7}
 @media(max-width:600px){.client-card{align-items:flex-start}.client-logo{width:42px;height:42px;flex-basis:42px}}
 
+
+.recognition{align-items:center}
+.recognition-logo{width:48px;height:48px;object-fit:contain;flex:0 0 48px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media print{.recognition-logo{width:23px;height:23px;flex-basis:23px;padding:1px}}
 </style>
 </head>
 <body>
@@ -276,8 +280,8 @@ body.dark .employer-card{background:#292f33;border-color:var(--line)}body.dark .
 
 <section class="section" id="achievements">
  <div class="section-head"><div class="section-icon">🏆</div><div><div class="section-kicker">Recognition</div><h2>Achievements & Recognition</h2></div></div>
- <div class="recognition"><div class="medal">🏅</div><div><b>Certificate of Appreciation — IFFCO Group</b><span>23 February 2025 · Recognition for professional contribution.</span></div></div>
- <div class="recognition"><div class="medal">🌟</div><div class="recognition-copy"><b>G4S Appreciation Letter</b><div class="recognition-date">02 March 2022 · Professional recognition</div><div class="recognition-date">30 November 2021 · Professional recognition</div></div></div>
+ <div class="recognition"><img class="recognition-logo" src="./assets/images/iffco.png" alt="IFFCO Group logo" loading="lazy" onerror="this.style.display='none'"><div><b>Certificate of Appreciation — IFFCO Group</b><span>23 February 2025 · Recognition for professional contribution.</span></div></div>
+ <div class="recognition"><img class="recognition-logo" src="./assets/images/g4s.jpg" alt="G4S logo" loading="lazy" onerror="this.style.display='none'"><div class="recognition-copy"><b>G4S Appreciation Letter</b><div class="recognition-date">02 March 2022 · Professional recognition</div><div class="recognition-date">30 November 2021 · Professional recognition</div></div></div>
 </section>
 
 <section class="section" id="certificates">
