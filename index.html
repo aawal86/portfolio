@@ -19,7 +19,7 @@ body{margin:0;padding-top:var(--header-h);font-family:Inter,Arial,sans-serif;bac
 a{color:inherit}
 .fixed-header{position:fixed;z-index:1000;inset:0 0 auto;min-height:var(--header-h);padding:9px max(4%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;background:#e7e8e8;color:#30363a;box-shadow:0 4px 20px #10243b2b;backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.profile-photo{width:49px;height:49px;object-fit:contain;object-position:center;border-radius:50%;border:2px solid #8cc9c3;background:#fff;flex-shrink:0}
+.profile-photo{width:49px;height:49px;object-fit:contain;object-position:center;border-radius:50%;border:2px solid #8cc9c3;background:var(--soft);flex-shrink:0}
 .identity{display:flex;flex-direction:column;line-height:1.25;gap:2px}
 .identity strong{font-size:15px;letter-spacing:.8px}
 .identity span{font-size:11px;color:#555d62}
@@ -37,7 +37,7 @@ a{color:inherit}
 .hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-110px;top:-170px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:150px 1fr 245px;gap:26px;align-items:center}
 .iffco-logo{display:block;width:176px;height:54px;object-fit:cover;object-position:center;background:transparent;mix-blend-mode:multiply}
-.hero-photo{width:142px;height:142px;border-radius:0;object-fit:contain;object-position:center top;align-self:start;margin-top:10px;border:0;box-shadow:none;background:transparent;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 88% 94% at 50% 48%,#000 82%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 88% 94% at 50% 48%,#000 82%,transparent 100%)}
+.hero-photo{width:142px;height:142px;border-radius:0;object-fit:contain;object-position:center top;align-self:start;margin-top:10px;border:0;box-shadow:none;background:var(--soft);mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 88% 94% at 50% 48%,#000 82%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 88% 94% at 50% 48%,#000 82%,transparent 100%)}
 .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#5a6267;font-weight:700}
 .hero h1{font-size:clamp(30px,4vw,43px);line-height:1.12;margin:7px 0 8px;letter-spacing:.3px}
 .hero-role{font-size:15px;color:#4d555a;margin:0 0 12px}
