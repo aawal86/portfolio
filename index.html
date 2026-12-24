@@ -184,6 +184,37 @@ body.dark .employer-card{background:#292f33;border-color:var(--line)}body.dark .
 .recognition{align-items:center}
 .recognition-logo{width:48px;height:48px;object-fit:contain;flex:0 0 48px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#fff}
 @media print{.recognition-logo{width:23px;height:23px;flex-basis:23px;padding:1px}}
+
+/* Hero refresh — visual direction matched to the F Islam portfolio */
+.hero{margin:30px auto 22px;padding:0;border-radius:20px;background:linear-gradient(120deg,#e8eff1,#d9e5e8);color:#1d3440;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{display:none}
+.hero-grid{position:relative;z-index:1;max-width:1120px;margin:auto;padding:52px 30px;display:grid;grid-template-columns:1.55fr .45fr;gap:34px;align-items:center}
+.hero-copy{min-width:0}
+.hero .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:850;color:#55717d;margin:0 0 8px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.05em;margin:7px 0;color:#1d3440}
+.hero-role{font-size:19px;font-weight:750;color:#48636f;margin:0 0 10px}
+.hero-summary{max-width:700px;color:#405660;font-size:14px;line-height:1.55;margin:0}
+.hero-contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:15px;padding:0;border:0;color:#294956;font-size:12px;font-weight:750}
+.hero-contact a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.hero-contact a:hover{text-decoration:underline}
+.hero-portrait{width:100%;max-width:250px;aspect-ratio:4/5;justify-self:end;border-radius:22px;background:linear-gradient(145deg,#cad9de,#f5f8f9);border:8px solid #ffffff80;box-shadow:0 20px 50px #203f4d25;overflow:hidden}
+.hero .hero-photo{display:block;width:100%;height:100%;margin:0;object-fit:cover;object-position:center 35%;border:0;border-radius:14px;background:transparent;box-shadow:none;mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none}
+.hero .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:9px;border:1px solid #b7c8ce;text-decoration:none;color:#203f4d;font-size:12px;font-weight:800;background:#ffffffa8;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.hero .btn.primary{background:#203f4d;color:#fff;border-color:#203f4d}
+.hero .btn:hover{transform:translateY(-1px)}
+body.dark .hero{background:linear-gradient(120deg,#253a43,#1d3038);color:#e8f0f2}
+body.dark .hero h1{color:#edf5f7}
+body.dark .hero .eyebrow{color:#b6d0d8}
+body.dark .hero-role{color:#c3d7dd}
+body.dark .hero-summary{color:#d0dfe3}
+body.dark .hero-contact{color:#d7e8ed}
+body.dark .hero-portrait{background:#344c55;border-color:#ffffff24}
+body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#ffffff40}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;text-align:center;padding:44px 22px 58px;gap:20px}.hero-portrait{grid-row:1;justify-self:center;max-width:175px}.hero .hero-actions{justify-content:center}.hero-contact{justify-content:center}}
+@media(max-width:520px){.hero{margin-top:18px;border-radius:15px}.hero-grid{padding:38px 17px 54px;gap:17px}.hero-portrait{max-width:155px;border-radius:18px}.hero h1{font-size:42px}.hero-role{font-size:15px}.hero-summary{font-size:13px}.hero-contact{font-size:11px;gap:7px 12px}.hero .hero-actions{gap:8px}.hero .btn{padding:9px 12px}}
+@media print{.hero{margin:0 0 5px;padding:0;background:#e8eff1!important;color:#1d3440!important;border:1px solid #d2dce0;box-shadow:none;break-inside:avoid}.hero:after{display:none}.hero-grid{grid-template-columns:1fr 30mm;gap:5mm;padding:5mm 6mm}.hero h1{font-size:20pt;margin:1mm 0 1.5mm;color:#1d3440!important}.hero .eyebrow{font-size:6pt;color:#55717d!important}.hero-role{font-size:8pt;margin:0 0 1mm;color:#48636f!important}.hero-summary{font-size:6.5pt;line-height:1.25;color:#405660!important}.hero-contact{display:flex;gap:1mm 4mm;margin-top:1.5mm;font-size:6pt;color:#294956!important}.hero-portrait{width:28mm;height:35mm;max-width:none;justify-self:end;border:1mm solid #ffffff80;border-radius:2mm;box-shadow:none}.hero .hero-photo{width:100%;height:100%;object-fit:cover;border-radius:1mm}.hero .hero-actions{display:none}}
+
 </style>
 </head>
 <body>
@@ -206,11 +237,25 @@ body.dark .employer-card{background:#292f33;border-color:var(--line)}body.dark .
 <main class="wrap">
 <section class="hero" id="overview">
  <div class="hero-grid">
-  <img class="hero-photo" src="./assets/images/profile.jpg" alt="Abdul Awal professional profile photo" onerror="this.style.visibility='hidden'">
-  <div>
+  <div class="hero-copy">
    <div class="eyebrow">Professional Profile</div>
    <h1>Abdul Awal</h1>
-   <p class="hero-role">Security System Operator · Administration</p>
+   <p class="hero-role">Security System Operator <span>·</span> Administration</p>
+   <p class="hero-summary">UAE-based security and operations professional with 14+ years of experience across corporate, banking and manufacturing environments. Experienced in CCTV surveillance, control room operations, access control, incident reporting, team supervision and administrative coordination.</p>
+   <div class="hero-contact">
+    <a href="tel:+971528182654">☎ +971 52 818 2654</a>
+    <a href="mailto:aawal86@gmail.com">✉ aawal86@gmail.com</a>
+    <a href="https://www.linkedin.com/in/aawal86" target="_blank" rel="noopener">↗ LinkedIn Profile</a>
+    <span>📍 Dubai, United Arab Emirates</span>
+   </div>
+   <div class="hero-actions">
+    <a class="btn primary" href="#experience">Explore Experience ↓</a>
+    <a class="btn secondary" href="#contact">Contact</a>
+   </div>
+  </div>
+  <div class="hero-portrait">
+   <img class="hero-photo" src="./assets/images/profile.jpg" alt="Abdul Awal professional portrait" onerror="this.parentElement.style.display='none'">
+  </div>
  </div>
 </section>
 
