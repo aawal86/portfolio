@@ -510,6 +510,15 @@ const PORTFOLIO_LOCALES=[["en-US","🇺🇸 US English","en"],["en-GB","🇬🇧
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,bn,ar,ur,hi,ta,ml,si,zh-CN,zh-TW,fr,es,it,de,ru,ja,ko,pt,tr,nl,id,th',autoDisplay:false},'google_translate_element');
   window.setTimeout(restorePortfolioLanguage,1400);
+  const languageObserver=new MutationObserver(()=>{
+    const combo=document.querySelector('.goog-te-combo');
+    if(!combo)return;
+    languageObserver.disconnect();
+    let saved='en-US';try{saved=localStorage.getItem('awal-portfolio-language')||'en-US'}catch(e){}
+    const base=(PORTFOLIO_LOCALES.find(x=>x[0]===saved)||PORTFOLIO_LOCALES[0])[2];
+    if(base!=='en'){combo.value=base;combo.dispatchEvent(new Event('change'));}
+  });
+  languageObserver.observe(document.body,{childList:true,subtree:true});
 }
 function restorePortfolioLanguage(){
   let saved='en-US';try{saved=localStorage.getItem('awal-portfolio-language')||'en-US'}catch(e){}
