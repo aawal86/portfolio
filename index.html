@@ -523,17 +523,12 @@ function applyPortfolioLanguage(value,save=true){
   document.documentElement.lang=base;document.documentElement.dir=rtl?'rtl':'ltr';
   if(save){try{localStorage.setItem('awal-portfolio-language',value)}catch(e){}}
   const combo=document.querySelector('.goog-te-combo');
-  if(combo){
-    combo.value=(base==='en'?'':base);
-    combo.dispatchEvent(new Event('change'));
-  } else if(base!=='en'){
-    const picker=document.getElementById('portfolioLanguage');
-    if(picker)picker.value=value;
-  } else {
-    document.cookie='googtrans=/en/en;path=/;max-age=0';
-    document.cookie='googtrans=/en/en;path=/;domain='+location.hostname+';max-age=0';
-    location.reload();
+  if(base==='en'){
+    if(save){document.cookie='googtrans=;path=/;max-age=0';document.cookie='googtrans=;path=/;domain='+location.hostname+';max-age=0';location.reload();}
+    return;
   }
+  if(combo){combo.value=base;combo.dispatchEvent(new Event('change'));}
+  else {const picker=document.getElementById('portfolioLanguage');if(picker)picker.value=value;}
 }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
