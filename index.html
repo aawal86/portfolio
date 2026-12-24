@@ -185,6 +185,19 @@ body.dark .employer-card{background:#292f33;border-color:var(--line)}body.dark .
 .recognition-logo{width:48px;height:48px;object-fit:contain;flex:0 0 48px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#fff}
 @media print{.recognition-logo{width:23px;height:23px;flex-basis:23px;padding:1px}}
 
+/* Career Highlights section */
+.career-highlight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.career-highlight-card{background:#e8e9e9;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 5px 18px #1b35510a}
+.career-highlight-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#dfe3e4;font-size:18px;margin-bottom:10px}
+.career-highlight-card h3{margin:0 0 7px;color:#3d4347;font-size:14px;line-height:1.35}
+.career-highlight-card p{margin:0;color:#535b60;font-size:12px;line-height:1.55}
+body.dark .career-highlight-card{background:#292f33;border-color:var(--line)}
+body.dark .career-highlight-icon{background:#353d41}
+body.dark .career-highlight-card h3{color:#e3e6e7}
+body.dark .career-highlight-card p{color:#b7c4d2}
+@media(max-width:800px){.career-highlight-grid{grid-template-columns:1fr}}
+@media print{.career-highlight-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.career-highlight-card{padding:5px 6px;box-shadow:none;break-inside:avoid}.career-highlight-icon{width:18px;height:18px;font-size:10px;margin-bottom:3px}.career-highlight-card h3{font-size:6.8pt;margin-bottom:2px}.career-highlight-card p{font-size:5.8pt;line-height:1.2}}
+
 /* Hero refresh — visual direction matched to the F Islam portfolio */
 .hero{margin:30px auto 22px;padding:0;border-radius:20px;background:linear-gradient(120deg,#e8eff1,#d9e5e8);color:#1d3440;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero:after{display:none}
@@ -226,7 +239,7 @@ body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#
   <div class="menu-area">
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navDropdown">☰ <span class="menu-label">Menu</span></button>
     <nav class="dropdown" id="navDropdown" aria-label="Portfolio navigation">
-      <a href="#overview">🏠 Overview</a><a href="#about">👤 About Me</a><a href="#experience">💼 Professional Experience</a>
+      <a href="#overview">🏠 Overview</a><a href="#about">👤 About Me</a><a href="#career-highlights">⭐ Career Highlights</a><a href="#experience">💼 Professional Experience</a>
       <a href="#assignments">🏢 Major Client Assignments</a><a href="#skills">⭐ Skills & Expertise</a><a href="#education">🎓 Education & Training</a>
       <a href="#achievements">🏆 Achievements</a><a href="./documents.html">📜 Documents</a><a href="#personal">ℹ️ Personal Details</a><a href="#contact">✉️ Contact</a>
       <div class="menu-divider"></div><button id="printBtn">🖨️ Print / Save PDF</button><button id="themeToggle">🌙 Dark Mode</button>
@@ -259,6 +272,15 @@ body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#
  <div class="stat"><strong>Dubai, UAE</strong><span>Current Work Location</span></div>
  <div class="stat"><strong>SIRA Certified</strong><span>• Security System Operator<br>• Security Personal</span></div>
 </div>
+
+<section class="section" id="career-highlights">
+ <div class="section-head"><div class="section-icon">⭐</div><div><div class="section-kicker">Career Achievements</div><h2>Career Highlights</h2></div></div>
+ <div class="career-highlight-grid">
+  <article class="career-highlight-card"><div class="career-highlight-icon">📹</div><h3>Security Operations &amp; CCTV</h3><p>14+ years of UAE experience in security operations, CCTV surveillance, control room monitoring, access control, incident escalation and secure footage handling.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-icon">👥</div><h3>Team Leadership &amp; Client Assignments</h3><p>Security team leadership and operational coordination across major client environments, including IFFCO Group, First Abu Dhabi Bank, Etisalat and First Gulf Bank.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-icon">📋</div><h3>Administration &amp; Operational Support</h3><p>Hands-on experience in HR documentation, Emirates ID and visa renewal tracking, invoice verification, petty cash records, Oracle Logistics, gate passes and visitor services supporting 100+ visitors daily.</p></article>
+ </div>
+</section>
 
 <section class="section" id="about">
  <div class="section-head"><div class="section-icon">👤</div><div><div class="section-kicker">Profile</div><h2>About Me</h2></div></div>
