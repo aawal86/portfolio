@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e7e8e8">
+<title>Documents | Abdul Awal</title>
+<style>
+:root{--bg:#f0f1f1;--surface:#fff;--ink:#30363a;--muted:#697176;--brand:#3d4347;--line:#d8dcde;--soft:#e5e7e7;--shadow:0 10px 28px rgba(0,0,0,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;box-shadow:var(--shadow)}
+.identity{display:flex;align-items:center;gap:16px}.photo{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 30%;border:3px solid var(--line);box-shadow:0 4px 14px #172b3a18}
+.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:850;color:var(--muted);margin:0;text-transform:uppercase}
+h1{font-size:24px;line-height:1.2;color:var(--brand);margin:4px 0}.sub{font-size:12px;color:var(--muted);margin:0}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800}
+.photo-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.photo-actions a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--brand);font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}.photo-actions a.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.back{display:inline-block;color:var(--brand);font-size:12px;font-weight:800;text-decoration:none;margin:18px 2px}
+.heading{margin:12px 2px 6px;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.intro{font-size:13px;color:var(--muted);margin:0 2px 16px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px;box-shadow:var(--shadow)}
+.file{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.file:last-child{border-bottom:0}
+.docicon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:var(--soft);font-size:18px}
+.info{min-width:0}.name{display:block;color:var(--brand);font-size:13px;font-weight:850;line-height:1.4}.desc{font-size:12px;line-height:1.5;color:var(--muted);margin:4px 0 0}
+.actions{display:flex;gap:7px;align-items:center}.view{color:var(--brand);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.view.primary{background:var(--soft)}
+.state{padding:20px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.wrap{padding:14px 12px 40px}.top{padding:16px}.photo{width:62px;height:62px}.identity{gap:12px}h1{font-size:20px}.file{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px 0}.docicon{width:30px;height:30px;font-size:16px}.actions{grid-column:2;justify-self:start;flex-wrap:wrap}.name{font-size:12px}.desc{font-size:11px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="identity"><img class="photo" src="./assets/images/profile.jpg" alt="Abdul Awal"><div><p class="eyebrow">Abdul Awal · Portfolio</p><h1>Documents Library</h1><p class="sub">Certificates, training records and professional appreciation documents</p><div class="photo-actions"><a class="primary" href="./assets/images/profile.jpg" target="_blank" rel="noopener">View Photo ↗</a><a href="./assets/images/profile.jpg" download="Abdul-Awal-Profile-Photo.jpg">↓ Download Photo</a></div></div></div><a class="btn" href="https://github.com/aawal86/portfolio/tree/main/assets/documents" target="_blank" rel="noopener">＋ Upload Documents</a></header>
+<a class="back" href="./index.html">← Back to Portfolio</a>
+<h2 class="heading">Certificates &amp; Documents</h2><p class="intro">Browse the available supporting documents. Select a document to view it or download a copy.</p>
+<div id="list" class="list"><div class="state">Loading documents…</div></div>
+</main>
+<script>
+const owner='aawal86',repo='portfolio',branch='main',folder='assets/documents';
+const list=document.getElementById('list');
+const details={
+'basic-computer-course.pdf':['Basic Computer Course Certificate','💻','Certificate documenting completion of a basic computer course.'],
+'basic-hardware-course.pdf':['Basic Computer Hardware Course Certificate','🖥️','Training document covering fundamental computer hardware knowledge.'],
+'basic-network-course.pdf':['Basic Computer Networking Course Certificate','🌐','Training document covering fundamental computer networking knowledge.'],
+'g4s-appreciation.pdf':['G4S Letter of Appreciation','🏅','Professional appreciation document from G4S.'],
+'google-digital-marketing.pdf':['Google Fundamental Digital Marketing Certificate','📄','Google digital marketing learning and certification document.'],
+'iffco-appreciation.pdf':['IFFCO Group Certificate of Appreciation','🏅','Recognition document for professional contribution at IFFCO Group.']
+};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fallbackTitle(name){return name.replace(/\.[^.]+$/,'').replace(/[._-]+/g,' ').replace(/\s+/g,' ').trim();}
+fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref='+branch,{headers:{'Accept':'application/vnd.github+json'}})
+.then(r=>{if(!r.ok)throw Error('GitHub returned '+r.status);return r.json()})
+.then(files=>{const docs=files.filter(f=>f.type==='file'&&f.name!=='README.md');if(!docs.length){list.innerHTML='<div class="state">No documents uploaded yet. Use “Upload Documents” to add your first file.</div>';return;}
+list.innerHTML=docs.map(f=>{const d=details[f.name]||[fallbackTitle(f.name),'📄','Supporting document.'];const url='./'+folder+'/'+encodeURIComponent(f.name);return '<article class="file"><span class="docicon" aria-hidden="true">'+d[1]+'</span><div class="info"><span class="name">'+esc(d[0])+'</span><p class="desc">'+esc(d[2])+'</p></div><div class="actions"><a class="view primary" href="'+url+'" target="_blank" rel="noopener">View Document ↗</a><a class="view" href="'+esc(f.download_url)+'" download>Download</a></div></article>'}).join('')})
+.catch(e=>{list.innerHTML='<div class="state">Could not load the file list. Please refresh later. ('+esc(e.message)+')</div>'});
+</script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
