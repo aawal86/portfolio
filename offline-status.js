@@ -1,6 +1,6 @@
 (()=> {
- const photo=document.querySelector('.fixed-header .brand .profile-photo');
- if(!photo || document.getElementById('aawal-network-status'))return;
+ const location=document.querySelector('.fixed-header .identity small');
+ if(!location || document.getElementById('aawal-network-status'))return;
  const dot=document.createElement('span');
  dot.id='aawal-network-status';
  dot.setAttribute('role','status');
@@ -9,9 +9,9 @@
  dot.title='Network status';
  Object.assign(dot.style,{
   display:'inline-block',width:'10px',height:'10px',minWidth:'10px',
-  marginLeft:'-5px',alignSelf:'center',borderRadius:'50%',
+  marginRight:'6px',verticalAlign:'middle',borderRadius:'50%',
   border:'1px solid #ffffff',boxShadow:'0 0 0 1px #0002',
-  verticalAlign:'middle',transform:'translateY(3px)',flexShrink:'0',transition:'background-color .2s ease'
+  verticalAlign:'middle',flexShrink:'0',transition:'background-color .2s ease'
  });
  function paint(){
   const online=navigator.onLine;
@@ -19,7 +19,7 @@
   dot.setAttribute('aria-label',online?'Connected':'Offline');
   dot.title=online?'Connected':'Offline';
  }
- photo.insertAdjacentElement('afterend',dot);
+ location.insertAdjacentElement('afterbegin',dot);
  window.addEventListener('online',paint);
  window.addEventListener('offline',paint);
  paint();
