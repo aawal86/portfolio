@@ -23,11 +23,26 @@ h1{font-size:24px;line-height:1.2;color:var(--brand);margin:4px 0}.sub{font-size
 .actions{display:flex;gap:7px;align-items:center}.view{color:var(--brand);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.view.primary{background:var(--soft)}
 .state{padding:20px;color:var(--muted);font-size:13px}
 @media(max-width:600px){.wrap{padding:14px 12px 40px}.top{padding:16px}.photo{width:62px;height:62px}.identity{gap:12px}h1{font-size:20px}.file{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px 0}.docicon{width:30px;height:30px;font-size:16px}.actions{grid-column:2;justify-self:start;flex-wrap:wrap}.name{font-size:12px}.desc{font-size:11px}}
+
+/* Multilingual selector */
+#google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}
+.goog-logo-link,.goog-te-gadget{display:none!important}
+.language-switcher{display:flex;flex-direction:column;gap:7px;padding:10px 11px 12px;border-top:1px solid #cfd5d7;margin-top:5px}
+.language-switcher label{font-size:11px;font-weight:800;color:#566168;letter-spacing:.04em}
+.language-switcher select{width:100%;min-width:0;padding:10px 9px;border:1px solid #c7ccce;border-radius:8px;background:#fff;color:#30363a;font:600 12px Inter,Arial,sans-serif;cursor:pointer}
+.language-note{font-size:10px;color:#788187;line-height:1.4}
+body.dark .language-switcher{border-color:#3b4246}body.dark .language-switcher label{color:#c5cbce}
+body.dark .language-switcher select{background:#292f33;color:#e8eaeb;border-color:#4b555b}
+html[dir="rtl"]{direction:rtl}html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .fixed-header{direction:ltr}html[dir="rtl"] .dropdown{text-align:right;direction:rtl}
+@media print{.language-switcher,#google_translate_element{display:none!important}}
 </style>
 </head>
 <body><main class="wrap">
 <header class="top"><div class="identity"><img class="photo" src="./assets/images/profile.jpg" alt="Abdul Awal"><div><p class="eyebrow">Abdul Awal · Portfolio</p><h1>Documents Library</h1><p class="sub">Certificates, training records and professional appreciation documents</p><div class="photo-actions"><a class="primary" href="./assets/images/profile.jpg" target="_blank" rel="noopener">View Photo ↗</a><a href="./assets/images/profile.jpg" download="Abdul-Awal-Profile-Photo.jpg">↓ Download Photo</a></div></div></div><a class="btn" href="https://github.com/aawal86/portfolio/tree/main/assets/documents" target="_blank" rel="noopener">＋ Upload Documents</a></header>
 <a class="back" href="./index.html">← Back to Portfolio</a>
+<div class="language-switcher" style="max-width:310px;margin:18px 0 4px"><label for="portfolioLanguage">🌐 Language / ভাষা</label><select id="portfolioLanguage" aria-label="Choose website language" onchange="applyPortfolioLanguage(this.value)"><option value="en-US">🇺🇸 US English</option><option value="en-GB">🇬🇧 UK English</option><option value="bn-BD">🇧🇩 বাংলা (বাংলাদেশ)</option><option value="bn-IN">🇮🇳 বাংলা (কলকাতা)</option><option value="ar-AE">🇦🇪 العربية (الإمارات)</option><option value="ar-SA">🇸🇦 العربية (السعودية)</option><option value="ar-QA">🇶🇦 العربية (قطر)</option><option value="ur">🇵🇰 اردو</option><option value="hi">🇮🇳 हिन्दी</option><option value="ta">🇮🇳 தமிழ்</option><option value="ml">🇮🇳 മലയാളം</option><option value="si">🇱🇰 සිංහල</option><option value="zh-CN">🇨🇳 中文（简体）</option><option value="zh-TW">🇹🇼 中文（繁體）</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="de">🇩🇪 Deutsch</option><option value="ru">🇷🇺 Русский</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="pt">🇵🇹 Português</option><option value="tr">🇹🇷 Türkçe</option><option value="nl">🇳🇱 Nederlands</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="th">🇹🇭 ไทย</option></select><span class="language-note">Translate the full page. Regional variants use their available base-language translation.</span></div><div id="google_translate_element" aria-hidden="true"></div>
 <h2 class="heading">Certificates &amp; Documents</h2><p class="intro">Browse the available supporting documents. Select a document to view it or download a copy.</p>
 <div id="list" class="list"><div class="state">Loading documents…</div></div>
 </main>
@@ -50,5 +65,38 @@ fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref='
 list.innerHTML=docs.map(f=>{const d=details[f.name]||[fallbackTitle(f.name),'📄','Supporting document.'];const url='./'+folder+'/'+encodeURIComponent(f.name);return '<article class="file"><span class="docicon" aria-hidden="true">'+d[1]+'</span><div class="info"><span class="name">'+esc(d[0])+'</span><p class="desc">'+esc(d[2])+'</p></div><div class="actions"><a class="view primary" href="'+url+'" target="_blank" rel="noopener">View Document ↗</a><a class="view" href="'+esc(f.download_url)+'" download>Download</a></div></article>'}).join('')})
 .catch(e=>{list.innerHTML='<div class="state">Could not load the file list. Please refresh later. ('+esc(e.message)+')</div>'});
 </script>
-<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+/* Whole-page translation powered by Google Website Translator.
+   Regional choices share the available base-language translation. */
+const PORTFOLIO_LOCALES=[["en-US","🇺🇸 US English","en"],["en-GB","🇬🇧 UK English","en"],["bn-BD","🇧🇩 বাংলা (বাংলাদেশ)","bn"],["bn-IN","🇮🇳 বাংলা (কলকাতা)","bn"],["ar-AE","🇦🇪 العربية (الإمارات)","ar"],["ar-SA","🇸🇦 العربية (السعودية)","ar"],["ar-QA","🇶🇦 العربية (قطر)","ar"],["ur","🇵🇰 اردو","ur"],["hi","🇮🇳 हिन्दी","hi"],["ta","🇮🇳 தமிழ்","ta"],["ml","🇮🇳 മലയാളം","ml"],["si","🇱🇰 සිංහල","si"],["zh-CN","🇨🇳 中文（简体）","zh-CN"],["zh-TW","🇹🇼 中文（繁體）","zh-TW"],["fr","🇫🇷 Français","fr"],["es","🇪🇸 Español","es"],["it","🇮🇹 Italiano","it"],["de","🇩🇪 Deutsch","de"],["ru","🇷🇺 Русский","ru"],["ja","🇯🇵 日本語","ja"],["ko","🇰🇷 한국어","ko"],["pt","🇵🇹 Português","pt"],["tr","🇹🇷 Türkçe","tr"],["nl","🇳🇱 Nederlands","nl"],["id","🇮🇩 Bahasa Indonesia","id"],["th","🇹🇭 ไทย","th"]];
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,bn,ar,ur,hi,ta,ml,si,zh-CN,zh-TW,fr,es,it,de,ru,ja,ko,pt,tr,nl,id,th',autoDisplay:false},'google_translate_element');
+  window.setTimeout(restorePortfolioLanguage,700);
+}
+function restorePortfolioLanguage(){
+  let saved='en-US';try{saved=localStorage.getItem('awal-portfolio-language')||'en-US'}catch(e){}
+  const picker=document.getElementById('portfolioLanguage');
+  if(picker)picker.value=saved;
+  applyPortfolioLanguage(saved,false);
+}
+function applyPortfolioLanguage(value,save=true){
+  const entry=PORTFOLIO_LOCALES.find(x=>x[0]===value)||PORTFOLIO_LOCALES[0];
+  const base=entry[2], rtl=(base==='ar'||base==='ur');
+  document.documentElement.lang=base;document.documentElement.dir=rtl?'rtl':'ltr';
+  if(save){try{localStorage.setItem('awal-portfolio-language',value)}catch(e){}}
+  const combo=document.querySelector('.goog-te-combo');
+  if(combo){
+    combo.value=(base==='en'?'':base);
+    combo.dispatchEvent(new Event('change'));
+  } else if(base!=='en'){
+    const picker=document.getElementById('portfolioLanguage');
+    if(picker)picker.value=value;
+  } else {
+    document.cookie='googtrans=/en/en;path=/;max-age=0';
+    document.cookie='googtrans=/en/en;path=/;domain='+location.hostname+';max-age=0';
+    location.reload();
+  }
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
 </body></html>
