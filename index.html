@@ -228,6 +228,23 @@ body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#
 @media(max-width:520px){.hero{margin-top:18px;border-radius:15px}.hero-grid{padding:38px 17px 54px;gap:17px}.hero-portrait{max-width:155px;border-radius:18px}.hero h1{font-size:42px}.hero-role{font-size:15px}.hero-summary{font-size:13px}.hero-contact{font-size:11px;gap:7px 12px}.hero .hero-actions{gap:8px}.hero .btn{padding:9px 12px}}
 @media print{.hero{margin:0 0 5px;padding:0;background:#e8eff1!important;color:#1d3440!important;border:1px solid #d2dce0;box-shadow:none;break-inside:avoid}.hero:after{display:none}.hero-grid{grid-template-columns:1fr 30mm;gap:5mm;padding:5mm 6mm}.hero h1{font-size:20pt;margin:1mm 0 1.5mm;color:#1d3440!important}.hero .eyebrow{font-size:6pt;color:#55717d!important}.hero-role{font-size:8pt;margin:0 0 1mm;color:#48636f!important}.hero-summary{font-size:6.5pt;line-height:1.25;color:#405660!important}.hero-contact{display:flex;gap:1mm 4mm;margin-top:1.5mm;font-size:6pt;color:#294956!important}.hero-portrait{width:28mm;height:35mm;max-width:none;justify-self:end;border:1mm solid #ffffff80;border-radius:2mm;box-shadow:none}.hero .hero-photo{width:100%;height:100%;object-fit:cover;border-radius:1mm}.hero .hero-actions{display:none}}
 
+/* Print / PDF: give the hero a clearer, full-width A4 presentation */
+@media print{
+ @page{size:A4;margin:8mm}
+ body{background:#fff!important}
+ .wrap{width:100%!important;max-width:none!important}
+ .hero{width:100%;margin:0 0 6mm!important;padding:0!important}
+ .hero-grid{width:100%;max-width:none!important;grid-template-columns:minmax(0,1fr) 38mm!important;gap:7mm!important;padding:8mm!important}
+ .hero-copy{min-width:0}
+ .hero h1{font-size:26pt!important;line-height:1.08!important;margin:1.5mm 0 2mm!important}
+ .hero .eyebrow{font-size:7pt!important;margin-bottom:2mm!important}
+ .hero-role{font-size:10pt!important;margin-bottom:2mm!important}
+ .hero-summary{font-size:8pt!important;line-height:1.4!important;max-width:none!important}
+ .hero-contact{font-size:7pt!important;gap:2mm 4mm!important;margin-top:3mm!important}
+ .hero-portrait{width:36mm!important;height:45mm!important;max-width:none!important;justify-self:end!important;border-width:1mm!important}
+ .hero .hero-photo{width:100%!important;height:100%!important;object-fit:cover!important}
+}
+
 </style>
 </head>
 <body>
