@@ -242,7 +242,7 @@ body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#
       <a href="#overview">🏠 Overview</a><a href="#about">👤 About Me</a><a href="#career-highlights">⭐ Career Highlights</a><a href="#experience">💼 Professional Experience</a>
       <a href="#assignments">🏢 Major Client Assignments</a><a href="#skills">⭐ Operational Capabilities &amp; Technical Skills</a><a href="#education">🎓 Education, Licenses &amp; Certifications</a>
       <a href="#achievements">🏆 Achievements</a><a href="./documents.html">📜 Documents</a><a href="#personal">ℹ️ Personal Details</a><a href="#contact">✉️ Contact</a>
-      <div class="menu-divider"></div><button id="printBtn">🖨️ Print / Save PDF</button><button id="themeToggle">🌙 Dark Mode</button>
+      <div class="menu-divider"></div><button id="printBtn">🖨️ Print</button><button id="savePdfBtn">📄 Save as PDF</button><button id="themeToggle">🌙 Dark Mode</button>
     </nav>
   </div>
 </header>
@@ -387,6 +387,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.menu-area'))closeMe
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();menuToggle.focus()}});
 navDropdown.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.getElementById('printBtn').addEventListener('click',()=>{closeMenu();window.print()});
+document.getElementById('savePdfBtn').addEventListener('click',()=>{closeMenu();window.print()});
 const themeToggle=document.getElementById('themeToggle');
 function setTheme(dark){document.body.classList.toggle('dark',dark);themeToggle.textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';try{localStorage.setItem('awal-portfolio-theme',dark?'dark':'light')}catch(e){}}
 try{setTheme(localStorage.getItem('awal-portfolio-theme')==='dark')}catch(e){setTheme(false)}
