@@ -1,25 +1,30 @@
 (()=> {
- if(document.getElementById('aawal-network-status'))return;
- const el=document.createElement('div');
- el.id='aawal-network-status';
- el.setAttribute('role','status');
- el.setAttribute('aria-live','polite');
- Object.assign(el.style,{position:'fixed',right:'12px',bottom:'12px',zIndex:'2147483000',padding:'7px 11px',borderRadius:'999px',font:'600 12px system-ui,sans-serif',boxShadow:'0 2px 12px #0002',pointerEvents:'none'});
+ const photo=document.querySelector('.fixed-header .brand .profile-photo');
+ if(!photo || document.getElementById('aawal-network-status'))return;
+ const dot=document.createElement('span');
+ dot.id='aawal-network-status';
+ dot.setAttribute('role','status');
+ dot.setAttribute('aria-live','polite');
+ dot.setAttribute('aria-label','Network status');
+ dot.title='Network status';
+ Object.assign(dot.style,{
+  display:'inline-block',width:'10px',height:'10px',minWidth:'10px',
+  marginLeft:'-5px',alignSelf:'center',borderRadius:'50%',
+  border:'1px solid #ffffff',boxShadow:'0 0 0 1px #0002',
+  verticalAlign:'middle',flexShrink:'0',transition:'background-color .2s ease'
+ });
  function paint(){
   const online=navigator.onLine;
-  el.textContent=online?'● Online':'● Offline · Cached content';
-  el.style.background=online?'#e5f6ed':'#fff0d8';
-  el.style.color=online?'#176b43':'#8a5100';
-  el.style.border='1px solid '+(online?'#a8dfbf':'#f0cf9a');
+  dot.style.backgroundColor=online?'#16a34a':'#dc2626';
+  dot.setAttribute('aria-label',online?'Connected':'Offline');
+  dot.title=online?'Connected':'Offline';
  }
+ photo.insertAdjacentElement('afterend',dot);
  window.addEventListener('online',paint);
  window.addEventListener('offline',paint);
- document.addEventListener('DOMContentLoaded',paint);
  paint();
- document.body.appendChild(el);
- // Network status is useful on screen, but is never part of a printed report.
  const printStyle=document.createElement('style');
  printStyle.id='aawal-network-status-print-style';
- printStyle.textContent='@media print { #aawal-network-status { display:none !important; visibility:hidden !important; } }';
+ printStyle.textContent='@media print { #aawal-network-status { display:none !important; } }';
  (document.head||document.documentElement).appendChild(printStyle);
 })();
