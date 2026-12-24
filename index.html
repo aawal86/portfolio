@@ -244,6 +244,22 @@ body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#
  .hero .hero-actions{display:none!important}
 }
 
+
+/* Compact horizontal icon-and-title headers for highlight and skills cards */
+.career-highlight-card{padding:12px 14px}
+.career-highlight-title{display:flex;align-items:center;gap:10px;margin:0 0 7px;min-width:0}
+.career-highlight-icon{width:30px;height:30px;flex:0 0 30px;margin:0;display:grid;place-items:center;border-radius:8px;background:#dfe3e4;font-size:16px}
+.career-highlight-title h3{margin:0;min-width:0;font-size:13px;line-height:1.3;color:#3d4347}
+.career-highlight-card p{font-size:11.5px;line-height:1.45}
+body.dark .career-highlight-title h3{color:#e3e6e7}
+@media print{
+ .career-highlight-card{padding:4px 6px}
+ .career-highlight-title{gap:4px;margin-bottom:2px}
+ .career-highlight-icon{width:16px;height:16px;flex-basis:16px;font-size:9px;margin:0}
+ .career-highlight-title h3{font-size:6.5pt;line-height:1.2}
+ .career-highlight-card p{font-size:5.6pt;line-height:1.18}
+}
+
 </style>
 </head>
 <body>
@@ -297,9 +313,9 @@ body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#
 <section class="section" id="career-highlights">
   <div class="section-head"><div class="section-icon">⭐</div><div><h2>Career Highlights</h2></div></div>
   <div class="career-highlight-grid">
-   <article class="career-highlight-card"><div class="career-highlight-icon">🎥</div><h3>Security &amp; Control Room Operations</h3><p>Practical responsibility for security monitoring, access control, incident coordination, shift supervision and maintaining dependable site operations in line with established procedures.</p></article>
-   <article class="career-highlight-card"><div class="career-highlight-icon">🏢</div><h3>Major UAE Client Environments</h3><p>Professional assignments with Seville Products (IFFCO Group), First Abu Dhabi Bank, Etisalat and First Gulf Bank, gaining experience across manufacturing, banking and corporate settings.</p></article>
-   <article class="career-highlight-card"><div class="career-highlight-icon">📑</div><h3>Administration &amp; Business Support</h3><p>Trusted with staff documentation and renewal tracking, Oracle Logistics, invoice checks, petty-cash records, gate-pass processing and high-volume visitor services of over 100 visitors per day.</p></article>
+   <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">🎥</div><h3>Security &amp; Control Room Operations</h3></div><p>Practical responsibility for security monitoring, access control, incident coordination, shift supervision and maintaining dependable site operations in line with established procedures.</p></article>
+   <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">🏢</div><h3>Major UAE Client Environments</h3></div><p>Professional assignments with Seville Products (IFFCO Group), First Abu Dhabi Bank, Etisalat and First Gulf Bank, gaining experience across manufacturing, banking and corporate settings.</p></article>
+   <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">📑</div><h3>Administration &amp; Business Support</h3></div><p>Trusted with staff documentation and renewal tracking, Oracle Logistics, invoice checks, petty-cash records, gate-pass processing and high-volume visitor services of over 100 visitors per day.</p></article>
   </div>
  </section>
 
@@ -334,12 +350,12 @@ body.dark .hero .btn.secondary{background:#ffffff18;color:#edf5f7;border-color:#
 <section class="section" id="skills">
  <div class="section-head"><div class="section-icon">⭐</div><div><div class="section-kicker">Professional Competencies</div><h2>Key Operational Capabilities &amp; Technical Skills</h2></div></div>
  <div class="career-highlight-grid">
-  <article class="career-highlight-card"><div class="career-highlight-icon">🎥</div><h3>CCTV &amp; Surveillance</h3><p>Live CCTV monitoring, camera surveillance, playback review, footage retrieval, video archiving and routine monitoring-station checks.</p></article>
-  <article class="career-highlight-card"><div class="career-highlight-icon">🖥️</div><h3>Control Room Operations</h3><p>Control room monitoring, incident detection, security log maintenance, shift handovers, alert assessment and escalation in line with site procedures.</p></article>
-  <article class="career-highlight-card"><div class="career-highlight-icon">🔐</div><h3>Access &amp; Physical Security</h3><p>Access control, visitor management, entry and exit monitoring, restricted-area awareness and maintaining site security procedures.</p></article>
-  <article class="career-highlight-card"><div class="career-highlight-icon">🚨</div><h3>Incident &amp; Emergency Response</h3><p>Identifying and reporting security incidents, coordinating operational responses, escalating concerns and maintaining accurate incident records.</p></article>
-  <article class="career-highlight-card"><div class="career-highlight-icon">📋</div><h3>Administration &amp; Reporting</h3><p>Shift and operational reporting, staff documentation, renewal tracking, invoice verification, petty-cash records, gate-pass processing and visitor services.</p></article>
-  <article class="career-highlight-card"><div class="career-highlight-icon">💻</div><h3>Software &amp; Office Tools</h3><p>Oracle Logistics, Microsoft Excel, Word, Outlook and Teams, Google Workspace, Gmail and digital record management.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">🎥</div><h3>CCTV &amp; Surveillance</h3></div><p>Live CCTV monitoring, camera surveillance, playback review, footage retrieval, video archiving and routine monitoring-station checks.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">🖥️</div><h3>Control Room Operations</h3></div><p>Control room monitoring, incident detection, security log maintenance, shift handovers, alert assessment and escalation in line with site procedures.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">🔐</div><h3>Access &amp; Physical Security</h3></div><p>Access control, visitor management, entry and exit monitoring, restricted-area awareness and maintaining site security procedures.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">🚨</div><h3>Incident &amp; Emergency Response</h3></div><p>Identifying and reporting security incidents, coordinating operational responses, escalating concerns and maintaining accurate incident records.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">📋</div><h3>Administration &amp; Reporting</h3></div><p>Shift and operational reporting, staff documentation, renewal tracking, invoice verification, petty-cash records, gate-pass processing and visitor services.</p></article>
+  <article class="career-highlight-card"><div class="career-highlight-title"><div class="career-highlight-icon">💻</div><h3>Software &amp; Office Tools</h3></div><p>Oracle Logistics, Microsoft Excel, Word, Outlook and Teams, Google Workspace, Gmail and digital record management.</p></article>
  </div>
 </section>
 
