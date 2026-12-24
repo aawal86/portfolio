@@ -294,6 +294,15 @@ body.dark .language-level{color:#aeb4b7}
 body.dark .language-heading{color:#aeb4b7}
 @media print{.language-heading{font-size:5.2pt;color:#62696e!important;padding:0}}
 
+
+/* Contact brand icons */
+.contact-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:7px;min-width:0}
+.contact-icon-link{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:0 0 27px;border-radius:7px;overflow:hidden}
+.contact-icon{display:block;width:25px;height:25px;object-fit:contain}
+.contact-value{font-size:12px;font-weight:700;color:#2d4f78;text-decoration:none;overflow-wrap:anywhere;min-width:0}
+.contact-icon-link:focus-visible,.contact-value:focus-visible{outline:2px solid #1687c9;outline-offset:3px}
+@media print{.contact-actions{gap:6px;margin-top:5px}.contact-icon-link{width:18px;height:18px;flex-basis:18px}.contact-icon{width:17px;height:17px}.contact-value{font-size:9pt}}
+
 </style>
 </head>
 <body>
@@ -444,9 +453,19 @@ body.dark .language-heading{color:#aeb4b7}
 <section class="section" id="contact">
  <div class="section-head"><div class="section-icon">✉️</div><div><div class="section-kicker">Get in Touch</div><h2>Contact</h2></div></div>
  <div class="contact-panel">
-  <div class="contact-box"><small>Phone / WhatsApp</small><a href="https://wa.me/971528182654" target="_blank" rel="noopener">+971 52 818 2654</a></div>
-  <div class="contact-box"><small>Email</small><a href="mailto:aawal86@gmail.com">aawal86@gmail.com</a></div>
-  <div class="contact-box"><small>LinkedIn</small><a href="https://www.linkedin.com/in/aawal86" target="_blank" rel="noopener">View LinkedIn Profile</a></div>
+  <div class="contact-box"><small>Phone / WhatsApp</small><div class="contact-actions">
+   <a class="contact-icon-link" href="tel:+971528182654" aria-label="Call Abdul Awal"><img class="contact-icon" src="./assets/icons/phone.svg" alt="Phone"></a>
+   <a class="contact-icon-link" href="https://wa.me/971528182654" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><img class="contact-icon" src="./assets/icons/whatsapp.svg" alt="WhatsApp"></a>
+   <a class="contact-value" href="tel:+971528182654">+971 52 818 2654</a>
+  </div></div>
+  <div class="contact-box"><small>Email</small><div class="contact-actions">
+   <a class="contact-icon-link" href="mailto:aawal86@gmail.com" aria-label="Send email"><img class="contact-icon" src="./assets/icons/gmail.svg" alt="Gmail"></a>
+   <a class="contact-value" href="mailto:aawal86@gmail.com">aawal86@gmail.com</a>
+  </div></div>
+  <div class="contact-box"><small>LinkedIn</small><div class="contact-actions">
+   <a class="contact-icon-link" href="https://www.linkedin.com/in/aawal86" target="_blank" rel="noopener" aria-label="Open LinkedIn profile"><img class="contact-icon" src="./assets/icons/linkedin.svg" alt="LinkedIn"></a>
+   <a class="contact-value" href="https://www.linkedin.com/in/aawal86" target="_blank" rel="noopener">View LinkedIn Profile</a>
+  </div></div>
  </div>
 </section>
 </main>
