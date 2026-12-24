@@ -71,13 +71,14 @@ list.innerHTML=docs.map(f=>{const d=details[f.name]||[fallbackTitle(f.name),'�
 const PORTFOLIO_LOCALES=[["en-US","🇺🇸 US English","en"],["en-GB","🇬🇧 UK English","en"],["bn-BD","🇧🇩 বাংলা (বাংলাদেশ)","bn"],["bn-IN","🇮🇳 বাংলা (কলকাতা)","bn"],["ar-AE","🇦🇪 العربية (الإمارات)","ar"],["ar-SA","🇸🇦 العربية (السعودية)","ar"],["ar-QA","🇶🇦 العربية (قطر)","ar"],["ur","🇵🇰 اردو","ur"],["hi","🇮🇳 हिन्दी","hi"],["ta","🇮🇳 தமிழ்","ta"],["ml","🇮🇳 മലയാളം","ml"],["si","🇱🇰 සිංහල","si"],["zh-CN","🇨🇳 中文（简体）","zh-CN"],["zh-TW","🇹🇼 中文（繁體）","zh-TW"],["fr","🇫🇷 Français","fr"],["es","🇪🇸 Español","es"],["it","🇮🇹 Italiano","it"],["de","🇩🇪 Deutsch","de"],["ru","🇷🇺 Русский","ru"],["ja","🇯🇵 日本語","ja"],["ko","🇰🇷 한국어","ko"],["pt","🇵🇹 Português","pt"],["tr","🇹🇷 Türkçe","tr"],["nl","🇳🇱 Nederlands","nl"],["id","🇮🇩 Bahasa Indonesia","id"],["th","🇹🇭 ไทย","th"]];
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,bn,ar,ur,hi,ta,ml,si,zh-CN,zh-TW,fr,es,it,de,ru,ja,ko,pt,tr,nl,id,th',autoDisplay:false},'google_translate_element');
-  window.setTimeout(restorePortfolioLanguage,700);
+  window.setTimeout(restorePortfolioLanguage,1400);
 }
 function restorePortfolioLanguage(){
   let saved='en-US';try{saved=localStorage.getItem('awal-portfolio-language')||'en-US'}catch(e){}
   const picker=document.getElementById('portfolioLanguage');
   if(picker)picker.value=saved;
-  applyPortfolioLanguage(saved,false);
+  const base=(PORTFOLIO_LOCALES.find(x=>x[0]===saved)||PORTFOLIO_LOCALES[0])[2];
+  if(base!=='en')applyPortfolioLanguage(saved,false);
 }
 function applyPortfolioLanguage(value,save=true){
   const entry=PORTFOLIO_LOCALES.find(x=>x[0]===value)||PORTFOLIO_LOCALES[0];
@@ -85,17 +86,12 @@ function applyPortfolioLanguage(value,save=true){
   document.documentElement.lang=base;document.documentElement.dir=rtl?'rtl':'ltr';
   if(save){try{localStorage.setItem('awal-portfolio-language',value)}catch(e){}}
   const combo=document.querySelector('.goog-te-combo');
-  if(combo){
-    combo.value=(base==='en'?'':base);
-    combo.dispatchEvent(new Event('change'));
-  } else if(base!=='en'){
-    const picker=document.getElementById('portfolioLanguage');
-    if(picker)picker.value=value;
-  } else {
-    document.cookie='googtrans=/en/en;path=/;max-age=0';
-    document.cookie='googtrans=/en/en;path=/;domain='+location.hostname+';max-age=0';
-    location.reload();
+  if(base==='en'){
+    if(save){document.cookie='googtrans=;path=/;max-age=0';document.cookie='googtrans=;path=/;domain='+location.hostname+';max-age=0';location.reload();}
+    return;
   }
+  if(combo){combo.value=base;combo.dispatchEvent(new Event('change'));}
+  else {const picker=document.getElementById('portfolioLanguage');if(picker)picker.value=value;}
 }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
