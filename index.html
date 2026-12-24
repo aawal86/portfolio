@@ -515,7 +515,8 @@ function restorePortfolioLanguage(){
   let saved='en-US';try{saved=localStorage.getItem('awal-portfolio-language')||'en-US'}catch(e){}
   const picker=document.getElementById('portfolioLanguage');
   if(picker)picker.value=saved;
-  const base=(PORTFOLIO_LOCALES.find(x=>x[0]===saved)||PORTFOLIO_LOCALES[0])[2];\n  if(base!=='en')applyPortfolioLanguage(saved,false);
+  const base=(PORTFOLIO_LOCALES.find(x=>x[0]===saved)||PORTFOLIO_LOCALES[0])[2];
+  if(base!=='en')applyPortfolioLanguage(saved,false);
 }
 function applyPortfolioLanguage(value,save=true){
   const entry=PORTFOLIO_LOCALES.find(x=>x[0]===value)||PORTFOLIO_LOCALES[0];
