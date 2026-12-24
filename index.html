@@ -331,10 +331,9 @@ html[dir="rtl"] .fixed-header{direction:ltr}html[dir="rtl"] .dropdown{text-align
       <a href="#overview">🏠 Overview</a><a href="#about">👤 About Me</a><a href="#career-highlights">⭐ Career Highlights</a><a href="#experience">💼 Professional Experience</a>
       <a href="#assignments">🏢 Major Client Assignments</a><a href="#skills">⭐ Operational Capabilities &amp; Technical Skills</a><a href="#education">🎓 Education, Licenses &amp; Certifications</a>
       <a href="#achievements">🏆 Achievements</a><a href="./documents.html">📜 Documents</a><a href="#personal">ℹ️ Personal Details</a><a href="#contact">✉️ Contact</a>
-      <div class="menu-divider"></div>
+      <div class="menu-divider"></div><button id="printBtn">🖨️ Print</button><button id="savePdfBtn">📄 Save as PDF</button><button id="themeToggle">🌙 Dark Mode</button>
       <div class="language-switcher"><label for="portfolioLanguage">🌐 Language / ভাষা</label><select id="portfolioLanguage" aria-label="Choose website language" onchange="applyPortfolioLanguage(this.value)"><option value="en-US">🇺🇸 US English</option><option value="en-GB">🇬🇧 UK English</option><option value="bn-BD">🇧🇩 বাংলা (বাংলাদেশ)</option><option value="bn-IN">🇮🇳 বাংলা (কলকাতা)</option><option value="ar-AE">🇦🇪 العربية (الإمارات)</option><option value="ar-SA">🇸🇦 العربية (السعودية)</option><option value="ar-QA">🇶🇦 العربية (قطر)</option><option value="ur">🇵🇰 اردو</option><option value="hi">🇮🇳 हिन्दी</option><option value="ta">🇮🇳 தமிழ்</option><option value="ml">🇮🇳 മലയാളം</option><option value="si">🇱🇰 සිංහල</option><option value="zh-CN">🇨🇳 中文（简体）</option><option value="zh-TW">🇹🇼 中文（繁體）</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="de">🇩🇪 Deutsch</option><option value="ru">🇷🇺 Русский</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="pt">🇵🇹 Português</option><option value="tr">🇹🇷 Türkçe</option><option value="nl">🇳🇱 Nederlands</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="th">🇹🇭 ไทย</option></select><span class="language-note">Translate the full portfolio. Regional variants use their available base-language translation.</span></div>
       <div id="google_translate_element" aria-hidden="true"></div>
-      <button id="printBtn">🖨️ Print</button><button id="savePdfBtn">📄 Save as PDF</button><button id="themeToggle">🌙 Dark Mode</button>
     </nav>
   </div>
 </header>
@@ -510,13 +509,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const PORTFOLIO_LOCALES=[["en-US","🇺🇸 US English","en"],["en-GB","🇬🇧 UK English","en"],["bn-BD","🇧🇩 বাংলা (বাংলাদেশ)","bn"],["bn-IN","🇮🇳 বাংলা (কলকাতা)","bn"],["ar-AE","🇦🇪 العربية (الإمارات)","ar"],["ar-SA","🇸🇦 العربية (السعودية)","ar"],["ar-QA","🇶🇦 العربية (قطر)","ar"],["ur","🇵🇰 اردو","ur"],["hi","🇮🇳 हिन्दी","hi"],["ta","🇮🇳 தமிழ்","ta"],["ml","🇮🇳 മലയാളം","ml"],["si","🇱🇰 සිංහල","si"],["zh-CN","🇨🇳 中文（简体）","zh-CN"],["zh-TW","🇹🇼 中文（繁體）","zh-TW"],["fr","🇫🇷 Français","fr"],["es","🇪🇸 Español","es"],["it","🇮🇹 Italiano","it"],["de","🇩🇪 Deutsch","de"],["ru","🇷🇺 Русский","ru"],["ja","🇯🇵 日本語","ja"],["ko","🇰🇷 한국어","ko"],["pt","🇵🇹 Português","pt"],["tr","🇹🇷 Türkçe","tr"],["nl","🇳🇱 Nederlands","nl"],["id","🇮🇩 Bahasa Indonesia","id"],["th","🇹🇭 ไทย","th"]];
 function googleTranslateElementInit(){
   new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,bn,ar,ur,hi,ta,ml,si,zh-CN,zh-TW,fr,es,it,de,ru,ja,ko,pt,tr,nl,id,th',autoDisplay:false},'google_translate_element');
-  window.setTimeout(restorePortfolioLanguage,700);
+  window.setTimeout(restorePortfolioLanguage,1400);
 }
 function restorePortfolioLanguage(){
   let saved='en-US';try{saved=localStorage.getItem('awal-portfolio-language')||'en-US'}catch(e){}
   const picker=document.getElementById('portfolioLanguage');
   if(picker)picker.value=saved;
-  applyPortfolioLanguage(saved,false);
+  const base=(PORTFOLIO_LOCALES.find(x=>x[0]===saved)||PORTFOLIO_LOCALES[0])[2];\n  if(base!=='en')applyPortfolioLanguage(saved,false);
 }
 function applyPortfolioLanguage(value,save=true){
   const entry=PORTFOLIO_LOCALES.find(x=>x[0]===value)||PORTFOLIO_LOCALES[0];
