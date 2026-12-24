@@ -2,8 +2,8 @@
  * Cache only app shell/static assets; exclude APIs to prevent stale cloud data.
  */
 const CACHE_PREFIX='portfolio-';
-const CACHE_NAME=CACHE_PREFIX+'v5';
-const APP_SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon.svg"];
+const CACHE_NAME=CACHE_PREFIX+'v6';
+const APP_SHELL=["./","./index.html","./documents.html","./manifest.webmanifest","./icons/icon.svg"];
 const STATIC_DESTINATIONS=new Set(['style','script','image','font','manifest','worker','sharedworker']);
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
