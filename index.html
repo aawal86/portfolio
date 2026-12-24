@@ -268,6 +268,26 @@ body.dark .career-highlight-title h3{color:#e3e6e7}
  .g4s-inline-logo{width:17px;height:11px;flex-basis:17px}
 }
 
+
+/* Language proficiency — compact initial badges */
+.language-list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.language-item{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#f0f1f1}
+.language-code{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:8px;background:#e1e5e6;color:#3d555f;font-size:11px;font-weight:800;letter-spacing:.4px}
+.language-name{font-size:12px;font-weight:750;color:#35465b;min-width:0}
+.language-level{margin-left:auto;font-size:10px;color:#697176;text-align:right}
+body.dark .language-item{background:#292f33;border-color:var(--line)}
+body.dark .language-code{background:#353d41;color:#d9e8f7}
+body.dark .language-name{color:#e3e6e7}
+body.dark .language-level{color:#aeb4b7}
+@media(max-width:600px){.language-list{grid-template-columns:1fr}.language-item{padding:8px 10px}}
+@media print{
+ .language-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .language-item{padding:3px 5px;gap:5px;background:#f0f1f1!important;border:1px solid #d8dcde}
+ .language-code{width:21px;height:21px;flex-basis:21px;font-size:6pt;background:#e1e5e6!important;color:#3d555f!important}
+ .language-name{font-size:6pt;color:#35465b!important}
+ .language-level{font-size:5.5pt;color:#62696e!important}
+}
+
 </style>
 </head>
 <body>
@@ -339,7 +359,7 @@ body.dark .career-highlight-title h3{color:#e3e6e7}
    <ul><li>Monitor live multi-zone CCTV cameras and security systems, identifying unusual activity and potential security concerns.</li><li>Detect, assess and escalate alerts in accordance with site procedures and operational requirements.</li><li>Maintain control room logs, shift handover records and incident reports in line with SIRA procedures.</li><li>Support video archiving, footage retrieval and secure evidence handling with attention to chain-of-custody requirements.</li><li>Carry out routine camera, VMS and monitoring-station checks and report faults for follow-up.</li></ul>
   </article>
   <article class="job">
-   <div class="job-top"><div><h3>Physical Security Specialist & Administrative Team Leader</h3><div class="company"><img class="g4s-inline-logo" src="./assets/images/g4s.jpg" alt="" aria-hidden="true">G4S Secure Solution LLC · UAE</div></div><span class="date">May 2012 – Nov 2026</span></div>
+   <div class="job-top"><div><h3>Physical Security Specialist & Administrative Team Leader</h3><div class="company"><img class="g4s-inline-logo" src="./assets/images/g4s.jpg" alt="" aria-hidden="true">G4S Secure Solution LLC · Dubai, UAE</div></div><span class="date">May 2012 – Nov 2026</span></div>
    <ul><li>Supported HR administration, including NOC documentation and Emirates ID / visa renewal tracking.</li><li>Handled petty cash records, invoice verification and routine administrative documentation.</li><li>Used Oracle Logistics processes to track materials, coordinate logistics records and prepare gate passes.</li><li>Maintained shift registers, Excel ledgers, files and operational records with accuracy.</li><li>Supported front-desk and visitor services, handling more than 100 visitors per day in a busy environment.</li><li>Coordinated multi-site security teams, shift rosters, access control, CCTV monitoring and incident reporting under SIRA and HSE requirements.</li></ul>
   </article>
  </div>
@@ -402,8 +422,13 @@ body.dark .career-highlight-title h3{color:#e3e6e7}
 <section class="section" id="personal">
  <div class="section-head"><div class="section-icon">ℹ️</div><div><div class="section-kicker">Additional Information</div><h2>Personal Details & Languages</h2></div></div>
  <div class="detail-grid">
-  <div class="detail"><b>Nationality</b><span>Bangladeshi</span></div><div class="detail"><b>Marital Status</b><span>Married</span></div>
-   <div class="detail"><b>Languages</b><span>Bengali (Native), English (Professional), Arabic (Basic), Hindi & Urdu (Fluent spoken)</span></div>
+  <div class="detail"><b>Nationality</b><span>Bangladeshi</span></div><div class="detail"><b>Marital Status</b><span>Married</span></d<div class="language-list" aria-label="Language proficiency">
+    <div class="language-item"><span class="language-code">BN</span><span class="language-name">Bengali</span><span class="language-level">Native</span></div>
+    <div class="language-item"><span class="language-code">EN</span><span class="language-name">English</span><span class="language-level">Professional</span></div>
+    <div class="language-item"><span class="language-code">AR</span><span class="language-name">Arabic</span><span class="language-level">Basic</span></div>
+    <div class="language-item"><span class="language-code">HI</span><span class="language-name">Hindi</span><span class="language-level">Fluent Spoken</span></div>
+    <div class="language-item"><span class="language-code">UR</span><span class="language-name">Urdu</span><span class="language-level">Fluent Spoken</span></div>
+   </div>></div>
  </div>
 </section>
 
