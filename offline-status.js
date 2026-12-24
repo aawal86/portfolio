@@ -11,7 +11,7 @@
   display:'inline-block',width:'10px',height:'10px',minWidth:'10px',
   marginLeft:'-5px',alignSelf:'center',borderRadius:'50%',
   border:'1px solid #ffffff',boxShadow:'0 0 0 1px #0002',
-  verticalAlign:'middle',flexShrink:'0',transition:'background-color .2s ease'
+  verticalAlign:'middle',transform:'translateY(3px)',flexShrink:'0',transition:'background-color .2s ease'
  });
  function paint(){
   const online=navigator.onLine;
