@@ -3,13 +3,12 @@
  * External services (for example Google Translate) remain online-only.
  */
 const CACHE_PREFIX = 'portfolio-';
-const CACHE_NAME = CACHE_PREFIX + 'v7';
+const CACHE_NAME = CACHE_PREFIX + 'v8';
 const APP_SHELL = [
   './',
   './index.html',
   './documents.html',
   './manifest.webmanifest',
-  './offline-status.js',
   './icons/icon.svg',
   './assets/images/profile.jpg',
   './assets/images/g4s.jpg',
