@@ -463,7 +463,7 @@ html[dir="rtl"] .fixed-header{direction:ltr}html[dir="rtl"] .dropdown{text-align
   const response=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
   if(!response.ok)throw new Error('GitHub returned '+response.status);
   const files=await response.json();
-  const docs=files.filter(f=>f.type==='file'&&f.name!=='README.md').sort((a,b)=>a.name.localeCompare(b.name));
+  const docs=files.filter(f=>f.type==='file'&&f.name!=='README.md'&&f.name!=='Food Safety Fundamentals-certificate-20261227.jpg').sort((a,b)=>a.name.localeCompare(b.name));
   if(!docs.length){grid.innerHTML='<p>No documents available yet.</p>';return;}
   grid.innerHTML=docs.map(f=>{
    const d=details[f.name]||[title(f.name),'📄','Supporting document'];
