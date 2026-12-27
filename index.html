@@ -439,17 +439,40 @@ html[dir="rtl"] .fixed-header{direction:ltr}html[dir="rtl"] .dropdown{text-align
 <section class="section" id="certificates">
  <div class="section-head"><div class="section-icon">📜</div><div><div class="section-kicker">Supporting Documents</div><h2>Certificates & Documents</h2></div></div>
  <p>Open the available supporting documents using the links below.</p>
- <div class="document-grid">
-  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/google-digital-marketing.pdf" target="_blank" rel="noopener"><span class="doc-icon">📄</span><span><b>Google Digital Marketing Certificate — Fundamentals</b><small>Fundamental digital marketing training and certification</small></span></a>
-  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/iffco-appreciation.pdf" target="_blank" rel="noopener"><span class="doc-icon">🏅</span><span><b>Letter of Appreciation — IFFCO Group</b><small>Professional recognition from IFFCO Group</small></span></a>
-  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/g4s-appreciation.pdf" target="_blank" rel="noopener"><span class="doc-icon">🏅</span><span><b>Letter of Appreciation — G4S</b><small>Professional appreciation letter from G4S</small></span></a>
-  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/basic-computer-course.pdf" target="_blank" rel="noopener"><span class="doc-icon">💻</span><span><b>Certificate of Completion — Basic Computer Course</b><small>Foundational computer skills and basic computer use</small></span></a>
-  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/basic-hardware-course.pdf" target="_blank" rel="noopener"><span class="doc-icon">🖥️</span><span><b>Certificate of Completion — Computer Hardware</b><small>Fundamental computer hardware training</small></span></a>
-  <a class="doc" href="https://aawal86.github.io/portfolio/assets/documents/basic-network-course.pdf" target="_blank" rel="noopener"><span class="doc-icon">🌐</span><span><b>Certificate of Completion — Computer Networking</b><small>Fundamental computer networking training</small></span></a>
-  <a class="doc" href="./assets/documents/Cyber%20Hygiene%20Training%20Completion%20Certificate.jpg" target="_blank" rel="noopener"><span class="doc-icon">📜</span><span><b>Cyber Hygiene Training Completion Certificate</b><small>Training completion certificate</small></span></a>
-  <a class="doc" href="./assets/documents/Workplace%20Health%20and%20Safety%20Essentials-certificate-20261227.jpg" target="_blank" rel="noopener"><span class="doc-icon">🦺</span><span><b>Workplace Health and Safety Essentials Certificate</b><small>Course completion certificate · 27 December 2026</small></span></a>
- </div>
+ <div class="document-grid" id="portfolioDocumentGrid"><p>Loading documents…</p></div>
  </section>
+<script>
+/* Keep the main-page document list in sync with the Documents Library. */
+(async function loadPortfolioDocuments(){
+ const grid=document.getElementById('portfolioDocumentGrid');
+ if(!grid)return;
+ const owner='aawal86',repo='portfolio',folder='assets/documents';
+ const details={
+  'basic-computer-course.pdf':['Certificate of Completion — Basic Computer Course','💻','Foundational computer skills and basic computer use'],
+  'basic-hardware-course.pdf':['Certificate of Completion — Computer Hardware','🖥️','Fundamental computer hardware training'],
+  'basic-network-course.pdf':['Certificate of Completion — Computer Networking','🌐','Fundamental computer networking training'],
+  'g4s-appreciation.pdf':['Letter of Appreciation — G4S','🏅','Professional appreciation letter from G4S'],
+  'google-digital-marketing.pdf':['Google Digital Marketing Certificate — Fundamentals','📄','Fundamental digital marketing training and certification'],
+  'iffco-appreciation.pdf':['Letter of Appreciation — IFFCO Group','🏅','Professional recognition from IFFCO Group'],
+  'Cyber Hygiene Training Completion Certificate.jpg':['Cyber Hygiene Training Completion Certificate','📜','Training completion certificate'],
+  'Workplace Health and Safety Essentials-certificate-20261227.jpg':['Workplace Health and Safety Essentials Certificate','🦺','Course completion certificate · 27 December 2026']
+ };
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const title=n=>n.replace(/\.[^.]+$/,'').replace(/[._-]+/g,' ').replace(/\s+/g,' ').trim();
+ try{
+  const response=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+folder+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
+  if(!response.ok)throw new Error('GitHub returned '+response.status);
+  const files=await response.json();
+  const docs=files.filter(f=>f.type==='file'&&f.name!=='README.md').sort((a,b)=>a.name.localeCompare(b.name));
+  if(!docs.length){grid.innerHTML='<p>No documents available yet.</p>';return;}
+  grid.innerHTML=docs.map(f=>{
+   const d=details[f.name]||[title(f.name),'📄','Supporting document'];
+   const url='./'+folder+'/'+encodeURIComponent(f.name);
+   return '<a class="doc" href="'+url+'" target="_blank" rel="noopener"><span class="doc-icon">'+d[1]+'</span><span><b>'+esc(d[0])+'</b><small>'+esc(d[2])+'</small></span></a>';
+  }).join('');
+ }catch(error){grid.innerHTML='<p>Documents could not be loaded right now. Please open the Documents Library.</p>';}
+})();
+</script>
 
 <section class="section" id="personal">
  <div class="section-head"><div class="section-icon">ℹ️</div><div><div class="section-kicker">Additional Information</div><h2>Personal Details &amp; Languages</h2></div></div>
